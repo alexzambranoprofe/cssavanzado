@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animaciones - Ejercicio 5: Animación de Página</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- HEADER: entra desde arriba al cargar la página -->
+  <header class="header-animado">
+    <div class="logo">ADSOBarber ✂️</div>
+    <nav class="nav">
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Reserva</a>
+    </nav>
+  </header>
+
+  <!-- HERO: elementos aparecen uno tras otro (animation-delay) -->
+  <section class="hero">
+
+    <!-- El subtítulo aparece primero (delay: 0.3s) -->
+    <p class="hero-subtitulo">Bienvenido a</p>
+
+    <!-- El título principal aparece después (delay: 0.6s) -->
+    <h1 class="hero-titulo">ADSOBarber</h1>
+
+    <!-- La descripción aparece después (delay: 0.9s) -->
+    <p class="hero-descripcion">
+      Servicios premium de barbería. Cortes clásicos y modernos<br>
+      para el hombre de hoy.
+    </p>
+
+    <!-- El botón aparece al final con efecto de rebote (delay: 1.2s) -->
+    <a href="#" class="hero-boton">Reserva tu cita</a>
+
+  </section>
+
+  <!-- TARJETAS: aparecen desde abajo al cargarse -->
+  <section class="seccion-tarjetas">
+    <div class="mini-tarjeta t1">✂️<br>Corte</div>
+    <div class="mini-tarjeta t2">🪒<br>Afeitado</div>
+    <div class="mini-tarjeta t3">🧔<br>Barba</div>
+  </section>
+
+</body>
+</html>

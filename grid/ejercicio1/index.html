@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid - Ejercicio 1: Grid Básico</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>CSS Grid: Filas y Columnas</h1>
+    <p class="intro">
+      Grid organiza elementos en una cuadrícula de filas y columnas al mismo
+      tiempo.
+    </p>
+
+    <!-- GRID BÁSICO: 3 columnas iguales -->
+    <section>
+      <h2>grid-template-columns: repeat(3, 1fr) — 3 columnas iguales</h2>
+      <div class="grid-3col">
+        <div class="celda">1</div>
+        <div class="celda">2</div>
+        <div class="celda">3</div>
+        <div class="celda">4</div>
+        <div class="celda">5</div>
+        <div class="celda">6</div>
+      </div>
+    </section>
+
+    <!-- COLUMNAS DE DISTINTO ANCHO -->
+    <section>
+      <h2>grid-template-columns: 1fr 2fr 1fr — columnas de diferente tamaño</h2>
+      <div class="grid-proporcional">
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda c-verde">Grande (2fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+        <div class="celda">Pequeño (1fr)</div>
+      </div>
+    </section>
+
+    <!-- CON GAP: espacio entre celdas -->
+    <section>
+      <h2>gap: 15px — espacio entre filas y columnas</h2>
+      <div class="grid-con-gap">
+        <div class="celda">A</div>
+        <div class="celda">B</div>
+        <div class="celda">C</div>
+        <div class="celda">D</div>
+        <div class="celda">E</div>
+        <div class="celda">F</div>
+        <div class="celda">G</div>
+        <div class="celda">H</div>
+        <div class="celda">I</div>
+      </div>
+    </section>
+  </body>
+</html>

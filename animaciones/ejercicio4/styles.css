@@ -1,0 +1,236 @@
+/* =============================================
+   EJERCICIO 4: Efectos Hover Creativos
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  padding: 30px;
+}
+
+h1 { text-align: center; color: aquamarine; margin-bottom: 10px; }
+.intro { text-align: center; color: #aaa; margin-bottom: 35px; }
+
+.galeria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  justify-content: center;
+}
+
+/* Emoji grande */
+.emoji {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* ===================================================
+   EFECTO 1: OVERLAY DESLIZANTE
+   El overlay (capa oscura con texto) está oculto abajo
+   y sube al hacer hover.
+=================================================== */
+.tarjeta {
+  width: 200px;
+  height: 250px;
+  border-radius: 12px;
+  overflow: hidden; /* recorta todo lo que salga del borde */
+  cursor: pointer;
+}
+
+.tarjeta-imagen {
+  width: 100%;
+  height: 100%;
+  background: #2c3e50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+}
+
+.tarjeta-overlay {
+  position: relative; /* necesario para que el overlay se posicione dentro */
+}
+
+/* -----------------------------------------------
+   El overlay empieza fuera de la tarjeta (bottom: -100%)
+   Al hacer hover en .tarjeta-overlay, sube a bottom: 0.
+   transition hace que el movimiento sea suave.
+----------------------------------------------- */
+.overlay {
+  position: absolute;  /* se posiciona relativo al contenedor padre */
+  bottom: -100%;       /* empieza FUERA de la tarjeta (abajo) */
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: rgba(32, 178, 170, 0.92); /* aquamarine semitransparente */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: bottom 0.3s ease; /* anima la propiedad "bottom" */
+}
+
+/* Al hacer hover en la tarjeta, el overlay sube */
+.tarjeta-overlay:hover .overlay {
+  bottom: 0; /* sube hasta quedar visible */
+}
+
+.overlay p { font-weight: bold; font-size: 1.1rem; }
+.overlay a {
+  color: #111;
+  background: white;
+  padding: 5px 15px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+/* ===================================================
+   EFECTO 2: FLIP / DAR VUELTA
+   Usa rotateY para voltear la tarjeta como una carta.
+   Requiere perspective para que el 3D se vea correcto.
+=================================================== */
+.tarjeta-flip {
+  width: 200px;
+  height: 250px;
+  /* perspective: define la "distancia" del ojo al objeto 3D.
+     Valor más bajo = efecto 3D más pronunciado */
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+/* El contenedor interior que rota */
+.flip-interior {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  /* transform-style: preserve-3d → permite el efecto de profundidad 3D en hijos */
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+/* Al hacer hover en la tarjeta, el interior rota 180° */
+.tarjeta-flip:hover .flip-interior {
+  transform: rotateY(180deg);
+}
+
+/* Cara delantera y trasera compartidos */
+.flip-frente,
+.flip-detras {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  /* backface-visibility: hidden → oculta la cara cuando está "dando la vuelta" */
+  backface-visibility: hidden;
+}
+
+.flip-frente {
+  background: #8e44ad;
+}
+
+.flip-frente p { font-weight: bold; margin-top: 5px; }
+
+.flip-detras {
+  background: #20b2aa;
+  /* La cara trasera empieza ya rotada 180° */
+  transform: rotateY(180deg);
+  gap: 15px;
+}
+
+.flip-detras p { line-height: 1.5; }
+.flip-detras a {
+  color: #111;
+  background: white;
+  padding: 6px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ===================================================
+   EFECTO 3: ESCALA + BRILLO
+   Sencillo pero efectivo. Combina scale, brightness
+   y box-shadow.
+=================================================== */
+.tarjeta-escala {
+  background: #1a1a2e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: bold;
+  transition: transform 0.25s ease, filter 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tarjeta-escala .tarjeta-imagen {
+  height: auto;
+  background: transparent;
+  font-size: 4rem;
+}
+
+.tarjeta-escala:hover {
+  transform: scale(1.08);             /* agranda 8% */
+  filter: brightness(1.2);            /* 20% más brillante */
+  box-shadow: 0 0 30px rgba(32,178,170,0.5); /* brillo aquamarine */
+}
+
+/* ===================================================
+   EFECTO 4: BORDE ANIMADO CON ::before y ::after
+   Los pseudo-elementos crean líneas que "trazan" el borde.
+=================================================== */
+.tarjeta-borde {
+  width: 200px;
+  height: 250px;
+  background: #1a1a1a;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.tarjeta-borde small { color: #aaa; font-size: 0.75rem; }
+
+/* Capa de brillo que se mueve de izquierda a derecha */
+.tarjeta-borde::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%; /* empieza fuera de la tarjeta (izquierda) */
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(32,178,170,0.2), transparent);
+  transition: left 0.4s ease;
+}
+
+.tarjeta-borde:hover::before {
+  left: 100%; /* se mueve hacia la derecha, creando efecto de "barrido" */
+}
+
+/* Borde con color al hacer hover */
+.tarjeta-borde:hover {
+  outline: 2px solid aquamarine;
+  box-shadow: 0 0 20px rgba(32,178,170,0.3);
+  transition: outline 0.2s ease, box-shadow 0.2s ease;
+}

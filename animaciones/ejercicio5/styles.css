@@ -1,0 +1,223 @@
+/* =============================================
+   EJERCICIO 5: Animación de Página Completa
+   ADSO - Clase de CSS Avanzado
+
+   Concepto clave: animation-delay
+   Cada elemento espera un momento diferente para aparecer,
+   creando un efecto de "cascada" o entrada escalonada.
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #0d0d0d;
+  color: white;
+  overflow-x: hidden; /* oculta el scroll horizontal del slide-in */
+}
+
+/* -----------------------------------------------
+   @keyframes DESDE ARRIBA
+   El elemento empieza 80px arriba de su posición
+   y desciende a su lugar normal.
+   opacity: 0 → 1 lo hace aparecer mientras baja.
+----------------------------------------------- */
+@keyframes desdeArriba {
+  0% {
+    transform: translateY(-80px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* -----------------------------------------------
+   @keyframes DESDE ABAJO
+   Similar pero en sentido contrario.
+----------------------------------------------- */
+@keyframes desdeAbajo {
+  0% {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* -----------------------------------------------
+   @keyframes APARECER (fade simple)
+----------------------------------------------- */
+@keyframes aparecer {
+  0%   { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* -----------------------------------------------
+   @keyframes REBOTAR AL ENTRAR
+   El botón entra con un pequeño rebote para llamar la atención.
+----------------------------------------------- */
+@keyframes rebotarEntrada {
+  0%   { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+/* ===================================================
+   HEADER — entra desde arriba
+   animation-fill-mode: backwards → antes de que empiece
+   la animación, el elemento ya está en el estado 0%
+   (invisible y desplazado). Sin esto, aparecería
+   en su posición final y luego se movería.
+=================================================== */
+.header-animado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 0 40px;
+  height: 65px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+
+  /* Animación: nombre | duración | timing | delay | modo */
+  animation: desdeArriba 0.6s ease forwards;
+  /* delay: 0s → empieza inmediatamente al cargar la página */
+}
+
+.logo {
+  color: aquamarine;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nav { display: flex; gap: 25px; }
+.nav a { color: #ccc; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+.nav a:hover { color: aquamarine; }
+
+/* ===================================================
+   HERO — contenido con animaciones escalonadas
+   Cada elemento hijo tiene su propio animation-delay,
+   creando la sensación de que aparecen uno por uno.
+=================================================== */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 20px;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d0d 70%);
+}
+
+/* -----------------------------------------------
+   SUBTÍTULO — delay: 0.3s
+   Aparece 300ms después de que carga la página.
+----------------------------------------------- */
+.hero-subtitulo {
+  color: aquamarine;
+  font-size: 1rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+
+  opacity: 0; /* empieza invisible */
+  animation: aparecer 0.8s ease forwards;
+  animation-delay: 0.3s; /* espera 0.3s antes de empezar */
+}
+
+/* -----------------------------------------------
+   TÍTULO PRINCIPAL — delay: 0.6s
+   Aparece 600ms después. Da tiempo para que el subtítulo
+   haya empezado a aparecer primero.
+----------------------------------------------- */
+.hero-titulo {
+  font-size: clamp(2.5rem, 8vw, 5rem); /* tamaño responsive sin media query */
+  color: white;
+  line-height: 1;
+  margin-bottom: 20px;
+
+  opacity: 0;
+  animation: desdeAbajo 0.7s ease forwards;
+  animation-delay: 0.6s; /* aparece después del subtítulo */
+}
+
+/* -----------------------------------------------
+   DESCRIPCIÓN — delay: 0.9s
+   Aparece 900ms después de cargar.
+----------------------------------------------- */
+.hero-descripcion {
+  color: #aaa;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 35px;
+
+  opacity: 0;
+  animation: aparecer 0.8s ease forwards;
+  animation-delay: 0.9s; /* llega después del título */
+}
+
+/* -----------------------------------------------
+   BOTÓN — delay: 1.2s con efecto de rebote
+   Es el último en aparecer y lo hace con rebote
+   para llamar la atención del usuario.
+----------------------------------------------- */
+.hero-boton {
+  background: aquamarine;
+  color: #111;
+  text-decoration: none;
+  padding: 14px 35px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  opacity: 0;
+  animation: rebotarEntrada 0.7s ease forwards;
+  animation-delay: 1.2s; /* el último en aparecer */
+}
+
+.hero-boton:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(32, 178, 170, 0.4);
+}
+
+/* ===================================================
+   TARJETAS — entran desde abajo, escalonadas
+=================================================== */
+.seccion-tarjetas {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px 20px 60px;
+  background: #111;
+}
+
+.mini-tarjeta {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1.8;
+
+  opacity: 0;
+  animation: desdeAbajo 0.6s ease forwards;
+}
+
+/* Cada tarjeta tiene un delay diferente */
+.t1 { animation-delay: 1.5s; }
+.t2 { animation-delay: 1.7s; }
+.t3 { animation-delay: 1.9s; }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Grid - Ejercicio 3: Spanning</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>CSS Grid: Spanning — Ocupar varias celdas</h1>
+    <p class="intro">
+      Con <code>grid-column</code> y <code>grid-row</code> hacemos que un
+      elemento ocupe más de una celda.
+    </p>
+
+    <!-- MOSAICO TIPO PORTFOLIO -->
+    <section>
+      <h2>Galería tipo mosaico (portfolio)</h2>
+      <div class="mosaico">
+        <!-- Ocupa 2 columnas y 2 filas → la más grande -->
+        <!-- Ocupa 1 columna y 1 fila → normal -->
+        <div class="pieza pieza-normal">Normal</div>
+        <div class="pieza pieza-ancha">Ancha (col: span 2)</div>
+        <div class="pieza pieza-normal">Normal</div>
+        <!-- Ocupa 2 columnas → ancho completo de 2 celdas -->
+        <div class="pieza pieza-normal">Normal</div>
+        <div class="pieza pieza-grande">
+          Grande<br /><small>col: span 2 / row: span 2</small>
+        </div>
+        <div class="pieza pieza-normal">Normal</div>
+        <div class="pieza pieza-normal">Normal</div>
+      </div>
+    </section>
+
+    <!-- EXPLICACIÓN VISUAL DE LAS LÍNEAS DE GRID -->
+    <section>
+      <h2>Entendiendo las líneas del grid (grid-column: 1 / 3)</h2>
+      <div class="grid-lineas">
+        <div class="item-linea i1">
+          grid-column: 1 / 3<br /><small>(de línea 1 a línea 3)</small>
+        </div>
+        <div class="item-linea i2">Celda normal</div>
+        <div class="item-linea i3">
+          grid-column: 2 / 4<br /><small>(de línea 2 a línea 4)</small>
+        </div>
+        <div class="item-linea i4">Celda normal</div>
+        <div class="item-linea i5">Celda normal</div>
+      </div>
+    </section>
+  </body>
+</html>

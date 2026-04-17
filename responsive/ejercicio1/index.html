@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport meta tag: OBLIGATORIO para que el responsive funcione.
+       Sin esto, el móvil muestra la página como si fuera de escritorio. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive - Ejercicio 1: Media Queries</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Indicador visual del breakpoint activo -->
+  <div class="indicador">
+    <span class="indicador-movil">📱 MÓVIL (&lt;480px)</span>
+    <span class="indicador-tablet">📟 TABLET (481–768px)</span>
+    <span class="indicador-desktop">🖥️ DESKTOP (&gt;768px)</span>
+  </div>
+
+  <header class="cabecera">
+    <h1>Media Queries</h1>
+    <p>¡Cambia el tamaño de la ventana y observa los cambios!</p>
+  </header>
+
+  <main class="contenido">
+
+    <!-- Bloque de demostración 1: colores -->
+    <div class="demo-bloque">
+      <h2>Colores según dispositivo</h2>
+      <p>Este bloque cambia de color dependiendo del ancho de la pantalla.</p>
+    </div>
+
+    <!-- Bloque de demostración 2: tipografía -->
+    <div class="demo-texto">
+      <h2>Tipografía responsiva</h2>
+      <p>El tamaño del texto cambia según el dispositivo para mejorar la legibilidad.</p>
+    </div>
+
+    <!-- Bloque de demostración 3: layout -->
+    <div class="demo-layout">
+      <div class="caja-layout">Caja 1</div>
+      <div class="caja-layout">Caja 2</div>
+      <div class="caja-layout">Caja 3</div>
+    </div>
+
+  </main>
+
+</body>
+</html>

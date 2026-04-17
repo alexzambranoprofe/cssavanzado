@@ -1,0 +1,165 @@
+/* =============================================
+   EJERCICIO 2: Unidades Relativas
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+/* -----------------------------------------------
+   :root define el tamaño BASE de fuente.
+   Todos los "rem" del documento son relativos a este valor.
+   1rem = 16px (por defecto del navegador)
+   Si cambias esto a 18px, todos los rem se actualizan.
+----------------------------------------------- */
+:root {
+  font-size: 16px; /* 1rem = 16px en toda la página */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #111;
+  font-size: 2rem; /* 32px */
+  margin-bottom: 10px;
+}
+
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+.intro code { background: #ddd; padding: 2px 5px; border-radius: 3px; }
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* -----------------------------------------------
+   UNIDAD REM
+   Siempre relativo a :root → predecible y consistente.
+   Si el usuario agranda el texto en su navegador,
+   los rem se adaptan automáticamente.
+   Ideal para: font-size, padding, margin, gap.
+----------------------------------------------- */
+.texto-rem-sm   { font-size: 0.75rem; color: #999; }  /* 12px */
+.texto-rem-base { font-size: 1rem;    color: #555; }  /* 16px */
+.texto-rem-lg   { font-size: 1.5rem;  color: #333; }  /* 24px */
+.texto-rem-xl   { font-size: 2rem;    color: #111; font-weight: bold; } /* 32px */
+
+/* -----------------------------------------------
+   UNIDAD EM
+   Relativo al font-size del ELEMENTO PADRE.
+   Si el padre tiene 24px, 1em = 24px dentro de él.
+   ⚠️ Peligro: los em se "acumulan" si anidas elementos
+   (1.2em dentro de 1.2em = 1.44em). Por eso rem es
+   preferible para tipografía.
+   Uso recomendado de em: padding y margin de componentes
+   (se escalan con el tamaño del texto del componente).
+----------------------------------------------- */
+.padre-grande {
+  font-size: 24px; /* PADRE: 24px */
+  background: #eaf4fb;
+  padding: 15px;
+  border-radius: 6px;
+  border-left: 4px solid #3498db;
+}
+
+.hijo-em {
+  font-size: 0.5em; /* 0.5 × 24px = 12px */
+  color: #e74c3c;
+  margin: 8px 0;
+}
+
+.hijo-em-padding {
+  font-size: 1em;   /* 1 × 24px = 24px (igual al padre) */
+  padding: 1em;     /* 1em × 24px = 24px de padding */
+  background: #d6eaf8;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   UNIDAD %
+   Porcentaje relativo al ANCHO del elemento padre.
+   Si el padre mide 800px, 50% = 400px.
+   Muy usado para layouts fluidos.
+----------------------------------------------- */
+.contenedor-pct {
+  background: #f0f0f0;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+}
+
+.barra {
+  background: #3498db;
+  color: white;
+  font-weight: bold;
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  border-radius: 4px;
+  text-align: right;
+}
+
+/* El ancho de cada barra es un % del contenedor padre */
+.pct-25  { width: 25%;  background: #85c1e9; }
+.pct-50  { width: 50%;  background: #5dade2; }
+.pct-75  { width: 75%;  background: #2e86c1; }
+.pct-100 { width: 100%; background: #1a5276; }
+
+/* -----------------------------------------------
+   UNIDADES VW Y VH
+   vw (viewport width) → % del ancho de la VENTANA
+   vh (viewport height) → % del alto de la VENTANA
+
+   50vw = la mitad del ancho de la ventana del navegador
+   20vh = el 20% del alto de la ventana del navegador
+
+   Útiles para: heroes a pantalla completa, elementos
+   que siempre deben ser proporcionales a la ventana.
+----------------------------------------------- */
+.caja-vw {
+  width: 50vw;       /* siempre la mitad de la ventana */
+  height: 20vh;      /* 20% del alto de la ventana */
+  background: linear-gradient(135deg, #8e44ad, #3498db);
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  padding: 10px;
+  margin: 0 auto; /* centrar horizontalmente */
+}
+
+.nota {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  margin-top: 10px;
+  font-style: italic;
+}

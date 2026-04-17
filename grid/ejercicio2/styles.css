@@ -1,0 +1,111 @@
+/* =============================================
+   EJERCICIO 2: CSS Grid - Template Areas
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3ebeb;
+  padding: 20px;
+}
+
+h1 { text-align: center; color: #111; margin-bottom: 8px; }
+.intro { text-align: center; color: #555; margin-bottom: 25px; }
+.intro code { background: #ddd; padding: 2px 5px; border-radius: 3px; }
+
+/* -----------------------------------------------
+   CONTENEDOR GRID CON ÁREAS NOMBRADAS
+
+   grid-template-areas → dibuja el layout como un mapa de texto.
+   Cada cadena entre comillas es UNA FILA.
+   Cada palabra dentro de la cadena es UNA CELDA.
+
+   Aquí el mapa visual es:
+   "header   header"    ← fila 1: header ocupa las 2 columnas
+   "sidebar  contenido" ← fila 2: sidebar + contenido
+   "footer   footer"    ← fila 3: footer ocupa las 2 columnas
+
+   Un punto (.) significa celda vacía.
+
+   grid-template-columns → define el ancho de las 2 columnas
+   grid-template-rows → define el alto de las 3 filas
+----------------------------------------------- */
+.pagina {
+  display: grid;
+
+  /* El mapa del layout — debe coincidir con los nombres en grid-area */
+  grid-template-areas:
+    "header   header"
+    "sidebar  contenido"
+    "footer   footer";
+
+  /* Columna 1 (sidebar): 220px fija | Columna 2 (contenido): todo el resto */
+  grid-template-columns: 220px 1fr;
+
+  /* Fila 1 (header): 70px | Fila 2 (contenido): crece automáticamente | Fila 3 (footer): 60px */
+  grid-template-rows: 70px auto 60px;
+
+  /* Espacio entre las áreas */
+  gap: 10px;
+
+  min-height: calc(100vh - 120px);
+}
+
+/* -----------------------------------------------
+   ASIGNAR CADA ELEMENTO A SU ÁREA
+   grid-area: nombre → el nombre debe coincidir exactamente
+   con lo escrito en grid-template-areas.
+----------------------------------------------- */
+.zona-header {
+  grid-area: header; /* va al área "header" del mapa */
+  background: #111;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 25px;
+  border-radius: 8px;
+}
+
+.zona-header h2 { color: aquamarine; }
+.zona-header code { color: #aaa; font-size: 0.85rem; }
+
+.zona-sidebar {
+  grid-area: sidebar; /* va al área "sidebar" del mapa */
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.zona-sidebar h3 { color: aquamarine; margin-bottom: 15px; }
+.zona-sidebar ul { padding-left: 20px; }
+.zona-sidebar li { margin-bottom: 8px; }
+.zona-sidebar p { margin-top: 20px; font-size: 0.8rem; color: #aaa; }
+.zona-sidebar code { color: aquamarine; }
+
+.zona-contenido {
+  grid-area: contenido; /* va al área "contenido" del mapa */
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.zona-contenido h3 { color: #2c3e50; margin-bottom: 12px; }
+.zona-contenido p { color: #555; line-height: 1.6; margin-bottom: 8px; }
+
+.zona-footer {
+  grid-area: footer; /* va al área "footer" del mapa */
+  background: #333;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.zona-footer code { color: aquamarine; }

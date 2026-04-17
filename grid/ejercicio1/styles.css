@@ -1,0 +1,89 @@
+/* =============================================
+   EJERCICIO 1: CSS Grid - Básico
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3ebeb;
+  padding: 20px;
+}
+
+h1 { text-align: center; color: #111; }
+.intro { text-align: center; color: #555; margin-bottom: 30px; }
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+/* -----------------------------------------------
+   CELDAS individuales del grid
+----------------------------------------------- */
+.celda {
+  background: #20b2aa;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 25px;
+  text-align: center;
+  border-radius: 6px;
+}
+
+.c-verde { background: #27ae60; }
+
+/* -----------------------------------------------
+   GRID BÁSICO - 3 COLUMNAS IGUALES
+   display: grid → activa CSS Grid (similar a display:flex pero 2D)
+   grid-template-columns → define el número y tamaño de las columnas
+
+   repeat(3, 1fr) significa:
+   - repeat(3, ...) → crea 3 columnas
+   - 1fr → cada columna ocupa 1 "fracción" del espacio disponible
+   Como las 3 son iguales (1fr cada una), se dividen en tercios.
+
+   Las FILAS se crean automáticamente según cuántos elementos haya.
+----------------------------------------------- */
+.grid-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 columnas de igual tamaño */
+}
+
+/* -----------------------------------------------
+   COLUMNAS PROPORCIONALES
+   1fr 2fr 1fr → el espacio total se divide en 4 partes:
+   - columna 1: 1 parte (25%)
+   - columna 2: 2 partes (50%) ← el doble
+   - columna 3: 1 parte (25%)
+   Esto es similar a flex-grow pero para columnas.
+----------------------------------------------- */
+.grid-proporcional {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
+/* -----------------------------------------------
+   GAP: espacio entre celdas
+   gap: 15px → aplica 15px de espacio entre filas Y columnas.
+   También puedes usar:
+   - row-gap: 10px → solo entre filas
+   - column-gap: 20px → solo entre columnas
+   - gap: 10px 20px → primero filas, luego columnas
+----------------------------------------------- */
+.grid-con-gap {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px; /* espacio uniforme entre todas las celdas */
+}

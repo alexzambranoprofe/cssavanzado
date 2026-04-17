@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repaso - Ejercicio 3: Formulario Estilizado</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="pagina">
+
+    <!-- PANEL IZQUIERDO: información -->
+    <div class="panel-info">
+      <h1>ADSOBarber</h1>
+      <p class="panel-desc">Reserva tu cita en minutos. Barberos profesionales, resultado garantizado.</p>
+      <ul class="panel-lista">
+        <li>✂️ Cortes desde $25.000</li>
+        <li>🪒 Afeitado premium</li>
+        <li>🧔 Diseño de barba</li>
+        <li>⭐ Combo especial</li>
+      </ul>
+    </div>
+
+    <!-- PANEL DERECHO: formulario -->
+    <div class="panel-form">
+      <h2>Reserva tu Cita</h2>
+      <p class="form-subtitulo">Llena el formulario y te contactamos en minutos.</p>
+
+      <form class="formulario">
+
+        <!-- CAMPO: Nombre completo -->
+        <div class="campo">
+          <label for="nombre" class="label">Nombre completo</label>
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            class="input"
+            placeholder="Ej: Juan Pérez"
+            required
+          >
+        </div>
+
+        <!-- FILA con dos campos: teléfono y email -->
+        <div class="fila-campos">
+          <div class="campo">
+            <label for="tel" class="label">Teléfono</label>
+            <input type="tel" id="tel" name="tel" class="input" placeholder="300 000 0000">
+          </div>
+          <div class="campo">
+            <label for="email" class="label">Correo</label>
+            <input type="email" id="email" name="email" class="input" placeholder="tu@correo.com">
+          </div>
+        </div>
+
+        <!-- SELECT: servicio -->
+        <div class="campo">
+          <label for="servicio" class="label">Servicio</label>
+          <select id="servicio" name="servicio" class="input">
+            <option value="">Selecciona un servicio...</option>
+            <option value="corte">Corte Clásico — $25.000</option>
+            <option value="afeitado">Afeitado Premium — $35.000</option>
+            <option value="barba">Diseño de Barba — $20.000</option>
+            <option value="combo">Combo Completo — $65.000</option>
+          </select>
+        </div>
+
+        <!-- TEXTAREA: comentario -->
+        <div class="campo">
+          <label for="nota" class="label">Nota adicional (opcional)</label>
+          <textarea id="nota" name="nota" class="input textarea" placeholder="¿Alguna preferencia especial?"></textarea>
+        </div>
+
+        <!-- BOTÓN SUBMIT -->
+        <button type="submit" class="btn-submit">Confirmar Reserva</button>
+
+      </form>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid - Ejercicio 2: Template Areas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>CSS Grid: Template Areas</h1>
+  <p class="intro">Con <code>grid-template-areas</code> nombramos cada zona del layout como un mapa visual.</p>
+
+  <!--
+    LAYOUT CLÁSICO DE PÁGINA:
+    +-----------+------------------+
+    |  header   |    header        |
+    +-----------+------------------+
+    |  sidebar  |   contenido      |
+    +-----------+------------------+
+    |  footer   |    footer        |
+    +-----------+------------------+
+  -->
+  <div class="pagina">
+
+    <!-- El atributo de clase debe coincidir con el área en CSS -->
+    <header class="zona-header">
+      <h2>ADSOBarber — Header</h2>
+      <p>área: <code>header</code></p>
+    </header>
+
+    <aside class="zona-sidebar">
+      <h3>Menú</h3>
+      <ul>
+        <li>Inicio</li>
+        <li>Servicios</li>
+        <li>Reservas</li>
+      </ul>
+      <p>área: <code>sidebar</code></p>
+    </aside>
+
+    <main class="zona-contenido">
+      <h3>Contenido Principal</h3>
+      <p>Esta es el área principal de la página. Ocupa el espacio más grande del layout.</p>
+      <p>área: <code>contenido</code></p>
+    </main>
+
+    <footer class="zona-footer">
+      <p>Footer — ADSOBarber 2024 | área: <code>footer</code></p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables CSS - Ejercicio 4: Variables con calc()</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Variables CSS + <code>calc()</code></h1>
+  <p class="intro">Con <code>calc()</code> puedes hacer cálculos matemáticos usando variables. Si cambias la variable base, todo el sistema se actualiza.</p>
+
+  <!-- SISTEMA DE ESPACIADO DERIVADO -->
+  <section class="tarjeta">
+    <h2>Sistema de espaciado con una sola variable base</h2>
+    <p class="nota">Toda la escala se deriva de <code>--espacio: 8px</code>. Cambia ese valor y toda la escala se ajusta.</p>
+    <div class="demo-espaciado">
+      <div class="esp-xs">xs = espacio × 0.5 = 4px</div>
+      <div class="esp-sm">sm = espacio × 1 = 8px</div>
+      <div class="esp-md">md = espacio × 2 = 16px</div>
+      <div class="esp-lg">lg = espacio × 3 = 24px</div>
+      <div class="esp-xl">xl = espacio × 5 = 40px</div>
+    </div>
+  </section>
+
+  <!-- TARJETAS QUE USAN EL SISTEMA -->
+  <section class="tarjeta">
+    <h2>Tarjetas usando el sistema de espaciado</h2>
+    <div class="galeria-calc">
+      <div class="tarjeta-calc">
+        <h3>✂️ Corte</h3>
+        <p>El padding, margin y gap de esta tarjeta están todos calculados con variables.</p>
+        <button class="btn-calc">Ver más</button>
+      </div>
+      <div class="tarjeta-calc">
+        <h3>🪒 Afeitado</h3>
+        <p>Al cambiar la variable base, todos los espacios se actualizan proporcionalmente.</p>
+        <button class="btn-calc">Ver más</button>
+      </div>
+      <div class="tarjeta-calc">
+        <h3>🧔 Barba</h3>
+        <p>Este enfoque garantiza consistencia visual en todo el diseño automáticamente.</p>
+        <button class="btn-calc">Ver más</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOGRAFÍA DERIVADA -->
+  <section class="tarjeta">
+    <h2>Escala tipográfica derivada</h2>
+    <p class="nota">Toda la tipografía se deriva de <code>--fuente-base: 1rem</code></p>
+    <p class="tipo-xs">XS: calc(base × 0.75) = 0.75rem</p>
+    <p class="tipo-sm">SM: calc(base × 0.875) = 0.875rem</p>
+    <p class="tipo-base">BASE: 1rem (el valor raíz)</p>
+    <p class="tipo-lg">LG: calc(base × 1.25) = 1.25rem</p>
+    <p class="tipo-xl">XL: calc(base × 1.5) = 1.5rem</p>
+    <p class="tipo-2xl">2XL: calc(base × 2) = 2rem</p>
+  </section>
+
+</body>
+</html>

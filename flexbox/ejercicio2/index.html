@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox - Ejercicio 2: Flex Wrap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Flexbox: flex-wrap y align-content</h1>
+  <p class="intro">Cuando los elementos no caben en una línea, <code>flex-wrap: wrap</code> los pasa a la siguiente.</p>
+
+  <!-- SIN WRAP: los elementos se comprimen o se salen del contenedor -->
+  <section>
+    <h2>flex-wrap: nowrap (por defecto) — los elementos se comprimen</h2>
+    <div class="contenedor sin-wrap">
+      <div class="caja">1</div>
+      <div class="caja">2</div>
+      <div class="caja">3</div>
+      <div class="caja">4</div>
+      <div class="caja">5</div>
+      <div class="caja">6</div>
+      <div class="caja">7</div>
+      <div class="caja">8</div>
+    </div>
+  </section>
+
+  <!-- CON WRAP: los elementos saltan a la siguiente línea -->
+  <section>
+    <h2>flex-wrap: wrap — los elementos saltan de línea</h2>
+    <div class="contenedor con-wrap">
+      <div class="caja c1">1</div>
+      <div class="caja c2">2</div>
+      <div class="caja c3">3</div>
+      <div class="caja c4">4</div>
+      <div class="caja c5">5</div>
+      <div class="caja c6">6</div>
+      <div class="caja c7">7</div>
+      <div class="caja c8">8</div>
+    </div>
+  </section>
+
+  <!-- ALIGN-CONTENT: distribuye las filas (cuando hay wrap) -->
+  <section>
+    <h2>align-content: space-between — distribuye las filas con espacio</h2>
+    <div class="contenedor con-wrap ac-space-between">
+      <div class="caja c1">1</div>
+      <div class="caja c2">2</div>
+      <div class="caja c3">3</div>
+      <div class="caja c4">4</div>
+      <div class="caja c5">5</div>
+      <div class="caja c6">6</div>
+    </div>
+  </section>
+
+</body>
+</html>

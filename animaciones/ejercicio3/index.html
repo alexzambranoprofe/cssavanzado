@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animaciones - Ejercicio 3: Spinners</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Spinners y Loaders en CSS puro</h1>
+  <p class="intro">Los indicadores de carga se hacen solo con CSS: bordes, animaciones y border-radius.</p>
+
+  <div class="galeria-loaders">
+
+    <!-- SPINNER CLÁSICO: borde incompleto que rota -->
+    <div class="loader-card">
+      <div class="spinner-clasico"></div>
+      <p>Spinner clásico</p>
+      <code>border + border-radius + rotate</code>
+    </div>
+
+    <!-- SPINNER DUAL: dos anillos en sentido contrario -->
+    <div class="loader-card">
+      <div class="spinner-dual"></div>
+      <p>Doble anillo</p>
+      <code>dos bordes, rotación opuesta</code>
+    </div>
+
+    <!-- PUNTOS PULSANTES -->
+    <div class="loader-card">
+      <div class="puntos">
+        <div class="punto"></div>
+        <div class="punto"></div>
+        <div class="punto"></div>
+      </div>
+      <p>Puntos pulsantes</p>
+      <code>animation-delay en cada punto</code>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="loader-card">
+      <div class="barra-contenedor">
+        <div class="barra-progreso"></div>
+      </div>
+      <p>Barra de progreso</p>
+      <code>@keyframes con width: 0 a 100%</code>
+    </div>
+
+  </div>
+
+</body>
+</html>

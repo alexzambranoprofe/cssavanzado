@@ -1,0 +1,154 @@
+/* =============================================
+   EJERCICIO 4: CSS Grid - Layout de Blog
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  padding: 15px;
+}
+
+/* -----------------------------------------------
+   CONTENEDOR PRINCIPAL DEL BLOG
+   Layout con header, 2 sidebars, contenido y footer.
+
+   Mapa de áreas:
+   +------------------------------------------+
+   |              header                      |
+   +----------+------------------+------------+
+   | sidebar  |    contenido     | sidebar    |
+   | izquierdo|                  | derecho    |
+   +----------+------------------+------------+
+   |              footer                      |
+   +------------------------------------------+
+
+   3 columnas: 180px | 1fr (flexible) | 180px
+----------------------------------------------- */
+.blog {
+  display: grid;
+
+  grid-template-areas:
+    "header      header       header"
+    "sidebar-izq contenido    sidebar-der"
+    "footer      footer       footer";
+
+  grid-template-columns: 180px 1fr 180px;
+  grid-template-rows: auto 1fr auto;
+
+  gap: 12px;
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------------
+   Asignación de cada elemento a su área
+----------------------------------------------- */
+.blog-header      { grid-area: header; }
+.blog-sidebar-izq { grid-area: sidebar-izq; }
+.blog-contenido   { grid-area: contenido; }
+.blog-sidebar-der { grid-area: sidebar-der; }
+.blog-footer      { grid-area: footer; }
+
+/* -----------------------------------------------
+   ESTILOS DE CADA ZONA
+----------------------------------------------- */
+.blog-header {
+  background: #111;
+  color: white;
+  padding: 25px 30px;
+  border-radius: 8px;
+}
+
+.blog-header h1 { color: aquamarine; font-size: 1.5rem; }
+.blog-header p  { color: #999; margin-top: 5px; }
+
+/* Sidebars compartidos */
+.blog-sidebar-izq,
+.blog-sidebar-der {
+  background: white;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 0.9rem;
+}
+
+.blog-sidebar-izq h3,
+.blog-sidebar-der h3 {
+  color: #111;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid aquamarine;
+}
+
+.blog-sidebar-izq ul {
+  list-style: none;
+  padding: 0;
+}
+
+.blog-sidebar-izq li {
+  padding: 6px 0;
+  color: #444;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.blog-sidebar-izq li:hover { color: #20b2aa; }
+
+.blog-sidebar-der p {
+  color: #555;
+  padding: 5px 0;
+}
+
+/* Anuncio en el sidebar derecho */
+.anuncio {
+  background: #20b2aa;
+  color: white;
+  padding: 12px;
+  border-radius: 6px;
+  margin-top: 15px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* CONTENIDO PRINCIPAL */
+.blog-contenido {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Artículos individuales dentro del contenido */
+.articulo {
+  background: white;
+  border-radius: 8px;
+  padding: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.articulo h2 { color: #2c3e50; margin-bottom: 6px; font-size: 1.1rem; }
+.fecha { color: #999; font-size: 0.8rem; margin-bottom: 10px; }
+.articulo p { color: #555; line-height: 1.6; }
+
+.leer-mas {
+  display: inline-block;
+  margin-top: 12px;
+  color: #20b2aa;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.leer-mas:hover { text-decoration: underline; }
+
+/* FOOTER */
+.blog-footer {
+  background: #333;
+  color: #aaa;
+  text-align: center;
+  padding: 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}

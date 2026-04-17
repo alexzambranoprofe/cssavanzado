@@ -1,0 +1,143 @@
+/* =============================================
+   EJERCICIO 3: Flexbox - Grow, Shrink y Basis
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3ebeb;
+  padding: 20px;
+}
+
+h1 { text-align: center; color: #111; }
+.intro { text-align: center; color: #555; margin-bottom: 30px; }
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2 {
+  font-size: 0.95rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.contenedor {
+  display: flex;
+  background: #e8f4f8;
+  border: 2px dashed #6ab4d4;
+  padding: 10px;
+  border-radius: 6px;
+  gap: 10px; /* gap: espacio entre los flex items, más limpio que usar margin */
+}
+
+/* -----------------------------------------------
+   ITEMS BASE
+----------------------------------------------- */
+.item {
+  background: #20b2aa;
+  color: white;
+  font-weight: bold;
+  padding: 20px 10px;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+/* -----------------------------------------------
+   flex-grow: 1
+   El elemento PUEDE crecer para ocupar espacio libre.
+   El número indica la PROPORCIÓN: si dos elementos tienen
+   grow:1 y grow:2, el segundo ocupa el doble de espacio libre.
+----------------------------------------------- */
+.grow-1 {
+  flex-grow: 1;
+  background: #3498db;
+}
+
+.grow-2 {
+  flex-grow: 2; /* ocupa el doble que grow:1 */
+  background: #2ecc71;
+}
+
+/* -----------------------------------------------
+   flex-basis: tamaño INICIAL del elemento antes de
+   aplicar grow o shrink.
+   Es similar a width (para row) o height (para column),
+   pero específico para flexbox.
+----------------------------------------------- */
+.basis-100 {
+  flex-basis: 100px; /* empieza con 100px de ancho */
+  flex-grow: 0;      /* NO crece */
+  background: #e74c3c;
+}
+
+.basis-200 {
+  flex-basis: 200px; /* empieza con 200px de ancho */
+  flex-grow: 0;
+  background: #9b59b6;
+}
+
+.basis-auto {
+  flex-basis: auto;  /* usa el tamaño del contenido */
+  flex-grow: 1;      /* crece para llenar el resto */
+  background: #e67e22;
+}
+
+/* -----------------------------------------------
+   LAYOUT CLÁSICO CON SIDEBAR
+   Combinamos flex: 0 0 250px y flex: 1 para un
+   layout de página completo y profesional.
+----------------------------------------------- */
+.layout-pagina {
+  align-items: stretch; /* los hijos se estiran a la misma altura */
+  padding: 0;
+}
+
+/* -----------------------------------------------
+   flex: 0 0 250px
+   Es la abreviatura de:
+     flex-grow: 0   → NO crece
+     flex-shrink: 0 → NO se encoge
+     flex-basis: 250px → siempre mide 250px
+   Perfecto para sidebars de ancho fijo.
+----------------------------------------------- */
+.barra-lateral {
+  flex: 0 0 250px;
+  background: #2c3e50;
+  color: white;
+  padding: 20px;
+  border-radius: 6px 0 0 6px;
+}
+
+.barra-lateral h3 { color: aquamarine; margin-top: 0; }
+.barra-lateral ul { padding-left: 20px; }
+.barra-lateral li { margin-bottom: 8px; }
+
+/* -----------------------------------------------
+   flex: 1
+   Abreviatura de flex: 1 1 0 (grow:1, shrink:1, basis:0).
+   El elemento ocupa TODO el espacio disponible restante.
+----------------------------------------------- */
+.contenido-principal {
+  flex: 1;
+  background: #ecf0f1;
+  padding: 20px;
+  border-radius: 0 6px 6px 0;
+  color: #333;
+}
+
+.contenido-principal h3 { margin-top: 0; color: #2c3e50; }
+.contenido-principal code {
+  background: #ddd;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9rem;
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <title>ADSOBarber — Mini Landing Page</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ======= NAVBAR ======= -->
+    <header class="navbar">
+      <div class="nav-logo">ADSOBarber ✂️</div>
+      <nav class="nav-menu">
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#reserva" class="nav-link">Reserva</a>
+        <a href="#reserva" class="nav-link nav-cta">¡Reservar ya!</a>
+      </nav>
+    </header>
+
+    <!-- ======= HERO ======= -->
+    <section class="hero">
+      <div class="hero-contenido">
+        <p class="hero-etiqueta">Barbería Premium en Colombia</p>
+        <h1 class="hero-titulo">Tu mejor versión<br />empieza aquí</h1>
+        <p class="hero-texto">
+          Barberos expertos, ambiente premium, resultados garantizados. Más de
+          1.000 clientes satisfechos.
+        </p>
+        <div class="hero-botones">
+          <a href="#reserva" class="btn btn-primario">Reservar ahora</a>
+          <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-imagen">✂️</div>
+    </section>
+
+    <!-- ======= ESTADÍSTICAS ======= -->
+    <section class="estadisticas">
+      <div class="stat">
+        <span class="stat-numero">1.200+</span>
+        <span class="stat-label">Clientes felices</span>
+      </div>
+      <div class="stat">
+        <span class="stat-numero">8</span>
+        <span class="stat-label">Años de experiencia</span>
+      </div>
+      <div class="stat">
+        <span class="stat-numero">15</span>
+        <span class="stat-label">Barberos expertos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-numero">4.9 ⭐</span>
+        <span class="stat-label">Calificación promedio</span>
+      </div>
+    </section>
+
+    <!-- ======= SERVICIOS ======= -->
+    <section class="seccion" id="servicios">
+      <h2 class="seccion-titulo">Nuestros Servicios</h2>
+      <div class="servicios-grid">
+        <div class="servicio-card">
+          <div class="serv-icon">✂️</div>
+          <h3>Corte Clásico</h3>
+          <p>El corte perfecto adaptado a tu tipo de rostro y estilo.</p>
+          <span class="serv-precio">desde $25.000</span>
+        </div>
+        <div class="servicio-card">
+          <div class="serv-icon">🪒</div>
+          <h3>Afeitado Premium</h3>
+          <p>
+            Navaja caliente, toalla fría, aceites naturales. Pura experiencia.
+          </p>
+          <span class="serv-precio">desde $35.000</span>
+        </div>
+        <div class="servicio-card servicio-featured">
+          <div class="serv-icon">⭐</div>
+          <h3>Combo VIP</h3>
+          <p>
+            Corte + afeitado + barba + tratamiento capilar. El pack definitivo.
+          </p>
+          <span class="serv-precio">desde $65.000</span>
+        </div>
+        <div class="servicio-card">
+          <div class="serv-icon">🧔</div>
+          <h3>Diseño de Barba</h3>
+          <p>Perfilado preciso con aceites naturales para tu barba perfecta.</p>
+          <span class="serv-precio">desde $20.000</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= TESTIMONIOS ======= -->
+    <section class="seccion seccion-oscura" id="nosotros">
+      <h2 class="seccion-titulo">Lo que dicen nuestros clientes</h2>
+      <div class="testimonios">
+        <div class="testimonio">
+          <p class="test-texto">
+            "El mejor corte que me han hecho en mi vida. Los barberos son
+            verdaderos artistas."
+          </p>
+          <div class="test-autor">
+            <div class="test-avatar">JC</div>
+            <div>
+              <strong>Juan Carlos M.</strong>
+              <span>Cliente hace 2 años</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio">
+          <p class="test-texto">
+            "Increíble atención, ambiente premium y el resultado superó mis
+            expectativas."
+          </p>
+          <div class="test-autor">
+            <div class="test-avatar">AM</div>
+            <div>
+              <strong>Andrés Moreno</strong>
+              <span>Cliente fiel</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio">
+          <p class="test-texto">
+            "Reservé en 2 minutos desde el teléfono. El combo VIP vale cada
+            peso."
+          </p>
+          <div class="test-autor">
+            <div class="test-avatar">SR</div>
+            <div>
+              <strong>Santiago R.</strong>
+              <span>Cliente nuevo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FORMULARIO DE RESERVA ======= -->
+    <section class="seccion" id="reserva">
+      <h2 class="seccion-titulo">Reserva tu Cita</h2>
+      <form class="formulario-reserva">
+        <div class="form-fila">
+          <div class="campo">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre completo" />
+          </div>
+          <div class="campo">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="300 000 0000" />
+          </div>
+        </div>
+        <div class="campo">
+          <label>Servicio</label>
+          <select>
+            <option>Corte Clásico — $25.000</option>
+            <option>Afeitado Premium — $35.000</option>
+            <option>Diseño de Barba — $20.000</option>
+            <option>Combo VIP — $65.000</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primario btn-full">
+          Confirmar Reserva
+        </button>
+      </form>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer">
+      <div class="footer-contenido">
+        <div class="footer-marca">
+          <strong class="footer-logo">ADSOBarber ✂️</strong>
+          <p>Barbería premium con años de experiencia.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">Inicio</a>
+          <a href="#">Servicios</a>
+          <a href="#">Nosotros</a>
+          <a href="#">Contacto</a>
+        </div>
+      </div>
+      <p class="footer-copy">© 2024 ADSOBarber — Ejercicio capstone ADSO</p>
+    </footer>
+  </body>
+</html>

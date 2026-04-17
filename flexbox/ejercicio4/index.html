@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox - Ejercicio 4: Navbar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR PRINCIPAL: logo a la izquierda, links a la derecha -->
+  <header class="navbar">
+    <!-- Logo / nombre de la barbería -->
+    <div class="navbar-logo">ADSOBarber ✂️</div>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar-menu">
+      <a href="#" class="nav-link">Inicio</a>
+      <a href="#" class="nav-link">Servicios</a>
+      <a href="#" class="nav-link">Reserva</a>
+      <a href="#" class="nav-link activo">Login</a>
+    </nav>
+  </header>
+
+  <!-- Contenido de demostración -->
+  <main class="contenido">
+    <h1>Navbar construida con Flexbox</h1>
+    <p>El header usa <code>display: flex</code> con <code>justify-content: space-between</code> para separar el logo de los links.</p>
+
+    <div class="tarjeta-info">
+      <h2>Propiedades usadas:</h2>
+      <ul>
+        <li><code>display: flex</code> → activa flexbox en el header</li>
+        <li><code>justify-content: space-between</code> → logo a la izquierda, menú a la derecha</li>
+        <li><code>align-items: center</code> → centra verticalmente logo y links</li>
+        <li><code>gap</code> → espacio uniforme entre los links</li>
+        <li><code>transition</code> → animación suave al hacer hover</li>
+      </ul>
+    </div>
+  </main>
+
+</body>
+</html>

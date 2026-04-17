@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive - Ejercicio 5: Layout Completo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR: logo + links (se convierten en columna en móvil) -->
+  <header class="navbar">
+    <div class="nav-logo">ADSOBarber ✂️</div>
+    <nav class="nav-links">
+      <a href="#">Inicio</a>
+      <a href="#">Servicios</a>
+      <a href="#">Reserva</a>
+      <a href="#">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- HERO: texto centrado, botón -->
+  <section class="hero">
+    <h1>Tu estilo, nuestra pasión</h1>
+    <p>Reserva tu cita en minutos. Barberos profesionales, ambiente premium.</p>
+    <a href="#" class="btn-hero">Reservar ahora</a>
+  </section>
+
+  <!-- SERVICIOS: grid adaptable -->
+  <section class="seccion" id="servicios">
+    <h2 class="seccion-titulo">Nuestros Servicios</h2>
+    <div class="servicios-grid">
+      <div class="servicio-item">✂️<br><strong>Corte</strong><br><small>$25.000</small></div>
+      <div class="servicio-item">🪒<br><strong>Afeitado</strong><br><small>$35.000</small></div>
+      <div class="servicio-item">🧔<br><strong>Barba</strong><br><small>$20.000</small></div>
+      <div class="servicio-item">⭐<br><strong>Combo</strong><br><small>$65.000</small></div>
+    </div>
+  </section>
+
+  <!-- CONTACTO: formulario responsivo -->
+  <section class="seccion" id="contacto">
+    <h2 class="seccion-titulo">Reserva tu Cita</h2>
+    <form class="formulario">
+      <div class="form-fila">
+        <div class="form-grupo">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" placeholder="Tu nombre">
+        </div>
+        <div class="form-grupo">
+          <label for="telefono">Teléfono</label>
+          <input type="tel" id="telefono" placeholder="Tu teléfono">
+        </div>
+      </div>
+      <div class="form-grupo">
+        <label for="servicio">Servicio</label>
+        <select id="servicio">
+          <option>Corte Clásico</option>
+          <option>Afeitado Premium</option>
+          <option>Diseño de Barba</option>
+          <option>Combo Completo</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-submit">Confirmar Reserva</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2024 ADSOBarber — Hecho con ❤️ en ADSO</p>
+  </footer>
+
+</body>
+</html>

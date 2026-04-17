@@ -1,0 +1,155 @@
+/* =============================================
+   EJERCICIO 3: CSS Grid - Spanning
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3ebeb;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #111;
+}
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+.intro code {
+  background: #ddd;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+}
+
+/* -----------------------------------------------
+   MOSAICO - Grid con 4 columnas
+----------------------------------------------- */
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 columnas iguales */
+  grid-auto-rows: 120px; /* cada fila automática mide 120px */
+  gap: 10px;
+}
+
+/* Estilo base para todas las piezas */
+.pieza {
+  background: #20b2aa;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.pieza small {
+  font-size: 0.7rem;
+  font-weight: normal;
+  opacity: 0.85;
+  margin-top: 5px;
+  font-family: monospace;
+}
+
+/* -----------------------------------------------
+   grid-column: span 2 → ocupa 2 columnas consecutivas
+   grid-row: span 2 → ocupa 2 filas consecutivas
+   Combinados → ocupa un bloque de 2x2 celdas.
+----------------------------------------------- */
+.pieza-grande {
+  grid-column: span 2; /* ocupa desde su posición actual, 2 columnas */
+  grid-row: span 2; /* ocupa desde su posición actual, 2 filas */
+  background: #c0392b;
+  font-size: 1.1rem;
+}
+
+/* Elemento de ancho normal (1 columna x 1 fila) */
+.pieza-normal {
+  background: #29b94d;
+}
+
+/* -----------------------------------------------
+   grid-column: span 2 → ocupa 2 columnas de ancho
+   Útil para destacar una sección sin ocupar más filas.
+----------------------------------------------- */
+.pieza-ancha {
+  grid-column: span 2; /* se extiende 2 columnas de ancho */
+  background: #c4d732;
+}
+
+/* -----------------------------------------------
+   GRID DE LÍNEAS — Mostrar grid-column con números de línea
+   Las líneas del grid se numeran de izquierda a derecha
+   empezando desde 1. Un grid de 3 columnas tiene 4 líneas:
+   | 1 | 2 | 3 | 4
+----------------------------------------------- */
+.grid-lineas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 80px;
+  gap: 8px;
+}
+
+.item-linea {
+  background: #9b59b6;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 5px;
+}
+
+.item-linea small {
+  font-weight: normal;
+  font-family: monospace;
+  margin-top: 4px;
+  opacity: 0.85;
+}
+
+/* -----------------------------------------------
+   grid-column: 1 / 3
+   Significa: empieza en la línea 1, termina en la línea 3.
+   Esto ocupa 2 columnas (columna 1 y columna 2).
+   Es lo mismo que grid-column: span 2 (cuando empiezas en col 1).
+----------------------------------------------- */
+.i1 {
+  grid-column: 1 / 3; /* de línea 1 a línea 3 = 2 columnas */
+  background: #e74c3c;
+}
+
+/* -----------------------------------------------
+   grid-column: 2 / 4
+   Empieza en línea 2, termina en línea 4 = 2 columnas.
+   Pero esta vez NO empieza desde el principio.
+----------------------------------------------- */
+.i3 {
+  grid-column: 2 / 4; /* de línea 2 a línea 4 = 2 columnas */
+  background: #e67e22;
+}

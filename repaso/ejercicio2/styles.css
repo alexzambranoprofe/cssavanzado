@@ -1,0 +1,180 @@
+/* =============================================
+   REPASO EJERCICIO 2: Tipografía Completa
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f3ebeb;
+  padding: 25px;
+  /* font-family: pila de fuentes.
+     El navegador usa la primera disponible.
+     El último valor siempre debe ser una fuente genérica:
+     serif, sans-serif, monospace, cursive, fantasy */
+  font-family: 'Inter', Arial, sans-serif;
+  color: #111;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.etiqueta {
+  font-size: 0.85rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #333;
+}
+
+/* -----------------------------------------------
+   FONT-FAMILY
+   Se define la fuente del elemento y sus hijos.
+   Google Fonts se carga con el <link> en el HTML.
+----------------------------------------------- */
+.fuente-serif {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.2rem;
+  color: #2c3e50;
+}
+
+.fuente-sans {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.fuente-mono {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1rem;
+  color: #8e44ad;
+  background: #f8f0ff;
+  padding: 5px 10px;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   FONT-WEIGHT
+   Controla el grosor/peso de la tipografía.
+   Valores numéricos: 100, 200, 300, 400, 500, 600, 700, 800, 900
+   Palabras clave: normal (400), bold (700)
+   ⚠️ Solo funcionan los pesos que tiene cargada la fuente.
+----------------------------------------------- */
+.peso-300 { font-weight: 300; color: #aaa; }
+.peso-400 { font-weight: 400; color: #555; }
+.peso-600 { font-weight: 600; color: #333; }
+.peso-700 { font-weight: 700; color: #111; }
+
+/* font-style: italic → versión cursiva de la fuente */
+.estilo-italica { font-style: italic; color: #555; }
+
+/* -----------------------------------------------
+   LINE-HEIGHT
+   Controla la altura de cada línea de texto.
+   Se recomienda entre 1.4 y 1.6 para párrafos.
+   Puede ser un número (multiplica el font-size),
+   un px o un porcentaje.
+----------------------------------------------- */
+.demo-line {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.lh-1   { line-height: 1;   font-size: 0.9rem; color: #444; background: #fde; padding: 8px; border-radius: 4px; }
+.lh-15  { line-height: 1.5; font-size: 0.9rem; color: #444; background: #def; padding: 8px; border-radius: 4px; }
+.lh-2   { line-height: 2;   font-size: 0.9rem; color: #444; background: #dfd; padding: 8px; border-radius: 4px; }
+
+/* -----------------------------------------------
+   LETTER-SPACING
+   Espacio ENTRE letras individuales.
+   Valores en em son relativos al font-size actual.
+   Negativo → las letras se acercan
+   Positivo → las letras se separan
+----------------------------------------------- */
+.ls-tight  { letter-spacing: -0.05em; font-size: 1.3rem; font-weight: 700; color: #111; }
+.ls-normal { letter-spacing: 0;       color: #444; }
+.ls-wide   { letter-spacing: 0.15em;  text-transform: uppercase; font-size: 0.85rem; color: #888; }
+
+/* -----------------------------------------------
+   TEXT-TRANSFORM
+   Cambia la capitalización del texto (el HTML no cambia).
+----------------------------------------------- */
+.tt-upper { text-transform: uppercase; font-size: 0.9rem; color: #333; }
+.tt-lower { text-transform: lowercase; font-size: 0.9rem; color: #333; }
+.tt-cap   { text-transform: capitalize; font-size: 0.9rem; color: #333; }
+
+/* -----------------------------------------------
+   TEXT-DECORATION
+   Controla el subrayado, tachado, etc.
+   Por defecto los <a> tienen underline.
+   Usa text-decoration: none para quitarlo en links.
+----------------------------------------------- */
+.td-under   { text-decoration: underline; color: #3498db; }
+.td-through { text-decoration: line-through; color: #888; }
+.td-none    { text-decoration: none; color: #20b2aa; font-weight: bold; }
+
+/* -----------------------------------------------
+   EJEMPLO COMBINADO: Artículo de blog estilizado
+----------------------------------------------- */
+.articulo-muestra {
+  max-width: 600px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Etiqueta de categoría: uppercase + letter-spacing */
+.art-categoria {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;     /* TENDENCIAS */
+  letter-spacing: 0.12em;        /* separa las letras */
+  color: #20b2aa;
+}
+
+/* Título principal: serif + bold + line-height ajustado */
+.art-titulo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;              /* títulos grandes necesitan line-height bajo */
+  color: #111;
+}
+
+/* Subtítulo: ligero, separación generosa */
+.art-subtitulo {
+  font-size: 1.05rem;
+  font-weight: 300;              /* peso ligero para el subtítulo */
+  color: #555;
+  line-height: 1.5;
+}
+
+/* Párrafo: lectura cómoda */
+.art-texto {
+  font-size: 0.95rem;
+  line-height: 1.7;              /* buen espaciado para párrafo largo */
+  color: #444;
+}
+
+/* Link: quita el subrayado por defecto y añade uno personalizado */
+.art-link {
+  text-decoration: none;
+  color: #20b2aa;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s;
+  align-self: flex-start;
+}
+
+.art-link:hover { border-bottom-color: #20b2aa; }

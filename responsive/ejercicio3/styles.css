@@ -1,0 +1,157 @@
+/* =============================================
+   EJERCICIO 3: Flexbox Responsivo
+   ADSO - Clase de CSS Avanzado
+
+   Técnica: flex-wrap + flex-basis + media queries
+   Resultado: 1 col (móvil) → 2 col (tablet) → 3 col (desktop)
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+}
+
+/* -----------------------------------------------
+   CABECERA
+----------------------------------------------- */
+.cabecera {
+  background: #111;
+  color: white;
+  padding: 25px 20px;
+  text-align: center;
+}
+
+.cabecera h1 {
+  color: aquamarine;
+  font-size: 1.5rem;
+}
+.cabecera p {
+  color: #999;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+/* -----------------------------------------------
+   GALERÍA — Contenedor Flex Responsivo
+
+   MÓVIL (por defecto):
+   flex-direction: row + flex-wrap: wrap + cada tarjeta al 100%
+   → una tarjeta por fila (columna única)
+----------------------------------------------- */
+.galeria {
+  display: flex;
+  flex-wrap: wrap; /* permite que las tarjetas salten de línea */
+  gap: 20px;
+  padding: 25px 15px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------------
+   TARJETA — MÓVIL
+   flex: 1 1 100% → ocupa el 100% del ancho
+   Resultado: UNA tarjeta por fila.
+----------------------------------------------- */
+.tarjeta {
+  flex: 1 1 100%; /* 100% = una columna en móvil */
+  background: red;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-icono {
+  font-size: 2.5rem;
+  background: #f0f0f0;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarjeta h2 {
+  font-size: 1.1rem;
+  color: #111;
+}
+.tarjeta p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 0.9rem;
+  flex: 1;
+}
+
+.precio {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #20b2aa;
+  background: #e8f8f5;
+  padding: 6px 16px;
+  border-radius: 20px;
+}
+
+/* ===============================================
+   @media TABLET — min-width: 600px
+   Cada tarjeta ocupa ~50% → DOS columnas
+=============================================== */
+@media (min-width: 600px) {
+  .cabecera h1 {
+    font-size: 1.8rem;
+  }
+
+  /* -----------------------------------------------
+     calc(50% - 10px): el 50% menos la mitad del gap.
+     Con gap: 20px y 2 columnas, cada una debe ceder 10px.
+     Sin el -10px las tarjetas se saldrían del contenedor.
+  ----------------------------------------------- */
+  .tarjeta {
+    background-color: blue;
+    flex: 1 1 calc(50% - 10px); /* 2 columnas en tablet */
+  }
+}
+
+/* ===============================================
+   @media DESKTOP — min-width: 900px
+   Cada tarjeta ocupa ~33% → TRES columnas
+=============================================== */
+@media (min-width: 900px) {
+  .cabecera {
+    padding: 35px;
+  }
+  .cabecera h1 {
+    font-size: 2rem;
+  }
+
+  .galeria {
+    padding: 30px 25px;
+  }
+
+  /* -----------------------------------------------
+     calc(33.333% - 14px): el 33% menos la parte del gap.
+     Con gap: 20px y 3 columnas, cada una cede ~14px.
+  ----------------------------------------------- */
+  .tarjeta {
+    background-color: yellow;
+    flex: 1 1 calc(33.333% - 14px); /* 3 columnas en desktop */
+  }
+}

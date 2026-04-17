@@ -1,0 +1,226 @@
+/* =============================================
+   EJERCICIO 1: Media Queries Básicas
+   ADSO - Clase de CSS Avanzado
+
+   ESTRATEGIA: Mobile-First
+   Se escribe primero para MÓVIL y luego se agregan
+   media queries para pantallas más grandes.
+   Esto es mejor práctica que Desktop-First.
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  /* MÓVIL: fondo azul claro */
+  background: #d6eaf8;
+  color: #111;
+  transition: background 0.3s ease;
+}
+
+/* -----------------------------------------------
+   INDICADOR DE BREAKPOINT
+   Solo uno es visible a la vez, dependiendo del ancho.
+   Todos empiezan ocultos y el CSS los muestra/oculta.
+----------------------------------------------- */
+.indicador {
+  text-align: center;
+  padding: 12px;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+
+/* Por defecto (móvil) solo se ve el indicador de móvil */
+.indicador-tablet,
+.indicador-desktop {
+  display: none; /* ocultos en móvil */
+}
+
+.indicador-movil {
+  display: block;
+  background: #2980b9;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  display: inline-block;
+}
+
+/* -----------------------------------------------
+   CABECERA — MÓVIL
+   Texto centrado, tamaño pequeño.
+----------------------------------------------- */
+.cabecera {
+  background: #2980b9;
+  color: white;
+  padding: 20px 15px;
+  text-align: center;
+}
+
+.cabecera h1 {
+  font-size: 1.5rem; /* tamaño para móvil */
+  margin-bottom: 5px;
+}
+
+.cabecera p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* -----------------------------------------------
+   CONTENIDO — MÓVIL
+   Una sola columna, padding pequeño.
+----------------------------------------------- */
+.contenido {
+  padding: 20px 15px;
+  display: flex;
+  flex-direction: column; /* en móvil todo va en columna */
+  gap: 20px;
+}
+
+.demo-bloque {
+  background: #2980b9;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.demo-bloque h2 { margin-bottom: 8px; font-size: 1.1rem; }
+.demo-bloque p  { font-size: 0.9rem; opacity: 0.9; line-height: 1.5; }
+
+.demo-texto {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.demo-texto h2 { font-size: 1.1rem; margin-bottom: 8px; color: #2980b9; }
+.demo-texto p  { font-size: 0.9rem; color: #555; line-height: 1.5; }
+
+/* CAJAS de layout en columna (móvil) */
+.demo-layout {
+  display: flex;
+  flex-direction: column; /* una debajo de la otra en móvil */
+  gap: 10px;
+}
+
+.caja-layout {
+  background: #2980b9;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* ===============================================
+   @media TABLET — 481px a 768px
+   ===============================================
+   La regla (min-width: 481px) significa:
+   "Aplica estos estilos cuando la pantalla tenga
+   al menos 481px de ancho".
+   Solo se activa en TABLET y DESKTOP, NO en móvil.
+=============================================== */
+@media (min-width: 481px) {
+
+  /* Cambio de color de fondo → verde claro en tablet */
+  body {
+    background: #d5f5e3;
+  }
+
+  /* Muestra indicador de tablet, oculta el de móvil */
+  .indicador-movil  { display: none; }
+  .indicador-tablet { display: inline-block; }
+
+  .indicador-tablet {
+    background: #27ae60;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+  }
+
+  /* Header más grande en tablet */
+  .cabecera {
+    background: #27ae60;
+    padding: 30px 25px;
+  }
+
+  .cabecera h1 { font-size: 2rem; }
+
+  /* Contenido con más padding */
+  .contenido { padding: 25px; }
+
+  .demo-bloque { background: #27ae60; }
+  .demo-bloque h2, .demo-texto h2 { font-size: 1.25rem; }
+
+  /* Las cajas en tablet van en fila de 2 */
+  .demo-layout {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .caja-layout {
+    flex: 1 1 calc(50% - 5px); /* 2 columnas */
+    background: #27ae60;
+  }
+}
+
+/* ===============================================
+   @media DESKTOP — 769px en adelante
+   ===============================================
+   Se activa cuando la pantalla tiene más de 768px.
+   Solo afecta desktop, no tablet ni móvil.
+=============================================== */
+@media (min-width: 769px) {
+
+  /* Fondo morado claro en desktop */
+  body {
+    background: #e8daef;
+  }
+
+  /* Muestra indicador de desktop */
+  .indicador-tablet  { display: none; }
+  .indicador-desktop { display: inline-block; }
+
+  .indicador-desktop {
+    background: #8e44ad;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+  }
+
+  /* Header más grande aún en desktop */
+  .cabecera {
+    background: #8e44ad;
+    padding: 40px;
+  }
+
+  .cabecera h1 { font-size: 2.5rem; }
+  .cabecera p  { font-size: 1rem; }
+
+  /* Contenido con máximo ancho centrado */
+  .contenido {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 40px;
+    flex-direction: row; /* en desktop todo va en fila */
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  .demo-bloque,
+  .demo-texto {
+    flex: 1; /* cada uno ocupa la mitad */
+  }
+
+  .demo-bloque { background: #8e44ad; }
+  .demo-bloque h2, .demo-texto h2 { font-size: 1.4rem; }
+
+  .demo-layout { flex-basis: 100%; } /* ancho completo */
+
+  /* Las cajas en desktop van en fila de 3 */
+  .caja-layout {
+    flex: 1 1 calc(33.33% - 10px); /* 3 columnas */
+    background: #8e44ad;
+  }
+}

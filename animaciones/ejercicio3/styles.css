@@ -1,0 +1,173 @@
+/* =============================================
+   EJERCICIO 3: Spinners y Loaders CSS
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0d0d0d;
+  color: white;
+  padding: 30px;
+  min-height: 100vh;
+}
+
+h1 { text-align: center; color: aquamarine; margin-bottom: 10px; }
+.intro { text-align: center; color: #aaa; margin-bottom: 35px; }
+
+/* Galería de loaders en flex */
+.galeria-loaders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.loader-card {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  padding: 35px 25px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.loader-card p {
+  color: #ccc;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.loader-card code {
+  color: #f1c40f;
+  font-size: 0.75rem;
+  background: rgba(241, 196, 15, 0.1);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   @keyframes GIRAR
+   Rota de 0° a 360° = una vuelta completa.
+   Se usa en casi todos los spinners.
+----------------------------------------------- */
+@keyframes girar {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* -----------------------------------------------
+   SPINNER CLÁSICO
+   El truco: un div con borde completo pero UN lado
+   de un color diferente (o transparente).
+   Al girar, parece que "corre" alrededor del círculo.
+
+   border: 4px solid #333 → borde gris en todos los lados
+   border-top-color: aquamarine → un lado en color visible
+   border-radius: 50% → lo convierte en círculo
+   animation: girar → lo hace rotar infinitamente
+----------------------------------------------- */
+.spinner-clasico {
+  width: 55px;
+  height: 55px;
+  border: 5px solid #333;           /* borde base (invisible) */
+  border-top-color: aquamarine;     /* solo el borde superior es visible */
+  border-radius: 50%;               /* círculo perfecto */
+  animation: girar 0.8s linear infinite; /* gira constantemente */
+}
+
+/* -----------------------------------------------
+   SPINNER DUAL: dos anillos, uno interior
+   El elemento exterior gira en sentido horario,
+   el elemento interior (::before) en sentido antihorario.
+----------------------------------------------- */
+@keyframes girar-inverso {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(-360deg); } /* signo negativo = antihorario */
+}
+
+.spinner-dual {
+  width: 55px;
+  height: 55px;
+  border: 5px solid transparent;
+  border-top-color: #e74c3c;
+  border-bottom-color: #e74c3c;
+  border-radius: 50%;
+  animation: girar 1s linear infinite;
+  position: relative;
+}
+
+/* El pseudo-elemento ::before crea el anillo interior */
+.spinner-dual::before {
+  content: '';
+  position: absolute;
+  /* Centrado dentro del spinner exterior */
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 4px solid transparent;
+  border-top-color: #3498db;   /* color diferente al exterior */
+  border-bottom-color: #3498db;
+  border-radius: 50%;
+  /* Se anima en sentido contrario al padre */
+  animation: girar-inverso 0.6s linear infinite;
+}
+
+/* -----------------------------------------------
+   PUNTOS PULSANTES
+   Tres círculos que "rebotan" con animation-delay
+   para crear un efecto de onda.
+----------------------------------------------- */
+@keyframes saltar {
+  0%, 100% { transform: translateY(0); opacity: 0.5; }
+  50%       { transform: translateY(-15px); opacity: 1; }
+}
+
+.puntos {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.punto {
+  width: 14px;
+  height: 14px;
+  background: #8e44ad;
+  border-radius: 50%;
+  animation: saltar 0.8s ease-in-out infinite;
+}
+
+/* animation-delay: los puntos empiezan en momentos distintos
+   creando el efecto de ola/cascada */
+.punto:nth-child(1) { animation-delay: 0s; }
+.punto:nth-child(2) { animation-delay: 0.15s; }
+.punto:nth-child(3) { animation-delay: 0.30s; }
+
+/* -----------------------------------------------
+   BARRA DE PROGRESO
+   Anima el width de 0% a 100% en un ciclo infinito.
+----------------------------------------------- */
+@keyframes cargar {
+  0%   { width: 0%; }
+  70%  { width: 100%; }
+  100% { width: 100%; } /* pausa en 100% antes de reiniciar */
+}
+
+.barra-contenedor {
+  width: 160px;
+  height: 10px;
+  background: #333;
+  border-radius: 10px;
+  overflow: hidden; /* oculta lo que se salga */
+}
+
+.barra-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, aquamarine, #27ae60);
+  border-radius: 10px;
+  width: 0%; /* empieza en 0 */
+  animation: cargar 2s ease-in-out infinite;
+}

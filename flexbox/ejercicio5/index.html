@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox - Ejercicio 5: Tarjetas de Servicios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>Nuestros Servicios</h1>
+    <p>Elige el servicio que más te gusta</p>
+  </header>
+
+  <!-- GALERÍA DE TARJETAS con flexbox -->
+  <!-- El contenedor flex agrupa las tarjetas y las distribuye -->
+  <main class="galeria-tarjetas">
+
+    <!-- Tarjeta 1: Corte -->
+    <article class="tarjeta">
+      <!-- Imagen representativa con emoji como placeholder -->
+      <div class="tarjeta-imagen">✂️</div>
+      <div class="tarjeta-cuerpo">
+        <h2 class="tarjeta-titulo">Corte Clásico</h2>
+        <p class="tarjeta-descripcion">Corte profesional adaptado a tu estilo. Incluye lavado y peinado final.</p>
+        <div class="tarjeta-pie">
+          <span class="precio">$25.000</span>
+          <a href="#" class="boton">Reservar</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta 2: Afeitado -->
+    <article class="tarjeta">
+      <div class="tarjeta-imagen">🪒</div>
+      <div class="tarjeta-cuerpo">
+        <h2 class="tarjeta-titulo">Afeitado Navaja</h2>
+        <p class="tarjeta-descripcion">Afeitado tradicional con navaja caliente y toalla fría. Experiencia premium.</p>
+        <div class="tarjeta-pie">
+          <span class="precio">$35.000</span>
+          <a href="#" class="boton">Reservar</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta 3: Barba -->
+    <article class="tarjeta">
+      <div class="tarjeta-imagen">🧔</div>
+      <div class="tarjeta-cuerpo">
+        <h2 class="tarjeta-titulo">Diseño de Barba</h2>
+        <p class="tarjeta-descripcion">Perfilado y diseño de barba con aceites especiales para un acabado perfecto.</p>
+        <div class="tarjeta-pie">
+          <span class="precio">$20.000</span>
+          <a href="#" class="boton">Reservar</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Tarjeta 4: Combo -->
+    <article class="tarjeta tarjeta-destacada">
+      <div class="tarjeta-imagen">⭐</div>
+      <div class="tarjeta-cuerpo">
+        <h2 class="tarjeta-titulo">Combo Completo</h2>
+        <p class="tarjeta-descripcion">Corte + afeitado + barba + tratamiento capilar. ¡El mejor precio!</p>
+        <div class="tarjeta-pie">
+          <span class="precio">$65.000</span>
+          <a href="#" class="boton boton-destacado">Reservar</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+</body>
+</html>

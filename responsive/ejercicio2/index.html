@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive - Ejercicio 2: Unidades Relativas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Unidades Relativas en CSS</h1>
+  <p class="intro">Las unidades relativas se adaptan al contexto, a diferencia de <code>px</code> que siempre es fijo.</p>
+
+  <!-- REM: relativo al tamaño de fuente del elemento html (root) -->
+  <section>
+    <h2>rem — relativo al elemento raíz (&lt;html&gt;)</h2>
+    <p class="texto-rem-sm">0.75rem = 12px (si root es 16px)</p>
+    <p class="texto-rem-base">1rem = 16px (el tamaño base)</p>
+    <p class="texto-rem-lg">1.5rem = 24px</p>
+    <p class="texto-rem-xl">2rem = 32px</p>
+  </section>
+
+  <!-- EM: relativo al tamaño de fuente del PADRE -->
+  <section>
+    <h2>em — relativo al elemento PADRE</h2>
+    <div class="padre-grande">
+      <p>El padre tiene font-size: 24px</p>
+      <p class="hijo-em">Este hijo tiene font-size: 0.5em = 12px (24 * 0.5)</p>
+      <p class="hijo-em-padding">Este tiene padding: 1em = 24px (hereda del padre)</p>
+    </div>
+  </section>
+
+  <!-- PORCENTAJE: relativo al ancho del padre -->
+  <section>
+    <h2>% — porcentaje del contenedor padre</h2>
+    <div class="contenedor-pct">
+      <div class="barra pct-25">25%</div>
+      <div class="barra pct-50">50%</div>
+      <div class="barra pct-75">75%</div>
+      <div class="barra pct-100">100%</div>
+    </div>
+  </section>
+
+  <!-- VW y VH: relativo al viewport (ventana) -->
+  <section>
+    <h2>vw / vh — relativo al tamaño de la ventana</h2>
+    <div class="caja-vw">50vw de ancho × 20vh de alto</div>
+    <p class="nota">Cambia el tamaño de la ventana y observa cómo se adapta esta caja.</p>
+  </section>
+
+</body>
+</html>

@@ -1,0 +1,135 @@
+/* =============================================
+   EJERCICIO 2: Variables CSS — Temas Claro y Oscuro
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #eee;
+  padding: 25px;
+}
+
+h1 { text-align: center; color: #111; margin-bottom: 10px; }
+.intro { text-align: center; color: #555; margin-bottom: 30px; line-height: 1.6; }
+
+/* -----------------------------------------------
+   TEMA CLARO — define las variables para modo claro
+   Las variables se definen en el selector del contenedor,
+   así solo afectan a los elementos DENTRO de él.
+   Esto es "alcance local" de las variables.
+----------------------------------------------- */
+.tema-claro {
+  --bg-pagina:     #f5f5f5;
+  --bg-tarjeta:    #ffffff;
+  --color-texto:   #111111;
+  --color-texto-2: #666666;
+  --color-acento:  #20b2aa;
+  --color-boton:   #111111;
+  --color-boton-texto: white;
+  --sombra:        0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* -----------------------------------------------
+   TEMA OSCURO — las mismas variables, diferentes valores.
+   El HTML es IDÉNTICO en ambas secciones.
+   Solo cambia la clase del contenedor (.tema-claro / .tema-oscuro).
+   CSS se encarga del resto usando las variables.
+----------------------------------------------- */
+.tema-oscuro {
+  --bg-pagina:     #1a1a2e;
+  --bg-tarjeta:    #16213e;
+  --color-texto:   #ffffff;
+  --color-texto-2: #aaaaaa;
+  --color-acento:  aquamarine;
+  --color-boton:   aquamarine;
+  --color-boton-texto: #111111;
+  --sombra:        0 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* -----------------------------------------------
+   ESTILOS QUE USAN LAS VARIABLES
+   Estos estilos son IGUALES para ambos temas.
+   Solo cambian los VALORES de las variables.
+   ↓ Aquí está la magia de los temas con variables ↓
+----------------------------------------------- */
+
+/* Contenedor de la sección de demo */
+.demo-tema {
+  background: var(--bg-pagina);      /* usa la variable del tema */
+  padding: 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+/* Etiqueta que indica qué tema es */
+.tema-etiqueta {
+  flex-basis: 100%; /* ocupa toda la fila */
+  color: var(--color-acento);
+  font-weight: bold;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+/* Tarjeta — usa variables de fondo y texto */
+.tarjeta-tema {
+  background: var(--bg-tarjeta); /* cambia según el tema */
+  color: var(--color-texto);     /* cambia según el tema */
+  border-radius: 10px;
+  padding: 20px;
+  flex: 1 1 220px;
+  box-shadow: var(--sombra);     /* cambia según el tema */
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s;
+}
+
+.tarjeta-tema:hover { transform: translateY(-3px); }
+
+.tarjeta-tema h2 {
+  color: var(--color-acento); /* el color del acento cambia según el tema */
+  font-size: 1.05rem;
+}
+
+.tarjeta-tema p {
+  color: var(--color-texto-2); /* texto secundario, cambia según el tema */
+  font-size: 0.9rem;
+  line-height: 1.6;
+  flex: 1;
+}
+
+/* Pie de la tarjeta */
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid rgba(128,128,128,0.2);
+}
+
+.precio {
+  color: var(--color-acento);
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.btn-tema {
+  background: var(--color-boton);       /* cambia según el tema */
+  color: var(--color-boton-texto);      /* cambia según el tema */
+  border: none;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-tema:hover { opacity: 0.85; }

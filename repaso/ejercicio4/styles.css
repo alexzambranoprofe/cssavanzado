@@ -1,0 +1,215 @@
+/* =============================================
+   REPASO EJERCICIO 4: Tarjeta de Servicio Completa
+   ADSO - Clase de CSS Avanzado
+
+   Este ejercicio integra TODOS los conceptos:
+   ✅ Box Model (padding, border, margin)
+   ✅ Flexbox (layout de la galería y de la tarjeta)
+   ✅ Variables CSS (:root con design tokens)
+   ✅ Animaciones/Transiciones (hover effects)
+   ✅ Responsive (flex-wrap + media query)
+   ============================================= */
+
+/* ── VARIABLES CSS — design tokens del componente ── */
+:root {
+  --clr-brand:   #20b2aa;
+  --clr-dark:    #111;
+  --clr-bg:      #f3ebeb;
+  --clr-white:   #fff;
+  --clr-text:    #333;
+  --clr-muted:   #888;
+  --clr-gold:    #f39c12;
+  --clr-success: #27ae60;
+
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  --radius:    10px;
+  --shadow:    0 4px 15px rgba(0,0,0,0.09);
+  --shadow-hov: 0 10px 30px rgba(0,0,0,0.14);
+}
+
+/* ── RESET ── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--clr-bg); /* variable de fondo */
+  padding: var(--space-xl) var(--space-lg);
+  color: var(--clr-text);
+}
+
+h1 { text-align: center; font-size: 1.6rem; margin-bottom: var(--space-sm); color: var(--clr-dark); }
+.intro { text-align: center; color: var(--clr-muted); margin-bottom: var(--space-xl); }
+
+/* ── GALERÍA — Flexbox responsivo ── */
+/* Box Model: la galería en sí no tiene borde ni padding visible */
+.galeria {
+  display: flex;           /* flexbox */
+  flex-wrap: wrap;         /* wrap para responsive */
+  gap: var(--space-lg);   /* gap usa variable de espaciado */
+  justify-content: center;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+/* ── TARJETA — Componente principal ── */
+.tarjeta {
+  /* FLEXBOX: organiza imagen y cuerpo en columna */
+  display: flex;
+  flex-direction: column;
+
+  /* BOX MODEL: */
+  /* flex define el ancho (flex-basis = 290px) */
+  flex: 1 1 290px;         /* mínimo 290px, crece proporcionalmente */
+  /* No tiene padding aquí — el padding va en .tarjeta-cuerpo */
+  /* border: solo se aplica en la variante .tarjeta-destacada */
+  /* margin: lo maneja el gap del contenedor padre */
+  border-radius: var(--radius); /* box model: radio del borde */
+  overflow: hidden;         /* corta el contenido en las esquinas */
+  background: var(--clr-white);
+  box-shadow: var(--shadow);
+
+  /* TRANSICIÓN: suaviza el hover */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* HOVER: la tarjeta "flota" */
+.tarjeta:hover {
+  transform: translateY(-6px);   /* sube 6px */
+  box-shadow: var(--shadow-hov); /* sombra más pronunciada */
+}
+
+/* Variante destacada: borde y sombra de color */
+.tarjeta-destacada {
+  border: 2px solid var(--clr-brand); /* BOX MODEL: borde de 2px */
+}
+
+.tarjeta-destacada:hover {
+  box-shadow: 0 10px 30px rgba(32, 178, 170, 0.25);
+}
+
+/* ── IMAGEN DE LA TARJETA (placeholder) ── */
+.tarjeta-imagen {
+  background: var(--clr-dark);
+  font-size: 3.5rem;
+  text-align: center;
+  /* BOX MODEL: padding interno del área de imagen */
+  padding: var(--space-xl) var(--space-lg);
+}
+
+/* ── CUERPO DE LA TARJETA ── */
+.tarjeta-cuerpo {
+  /* FLEXBOX: organiza los elementos internos en columna */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);   /* espacio entre elementos */
+  flex: 1;                /* ocupa todo el espacio restante */
+
+  /* BOX MODEL: padding interno del cuerpo */
+  padding: var(--space-lg);
+}
+
+/* ── BADGE (etiqueta) ── */
+.badge {
+  display: inline-block;
+  /* BOX MODEL: padding define el tamaño del badge */
+  padding: 3px 10px;
+  background: #eef8f7;
+  color: var(--clr-brand);
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 20px; /* pastilla */
+  align-self: flex-start; /* solo tan ancho como el contenido */
+}
+
+.badge-oro  { background: #fef9e7; color: var(--clr-gold); }
+.badge-nuevo { background: #eafaf1; color: var(--clr-success); }
+
+/* ── TÍTULO ── */
+.tarjeta-titulo {
+  font-size: 1.1rem;
+  color: var(--clr-dark);
+}
+
+/* ── TEXTO DESCRIPTIVO ── */
+.tarjeta-texto {
+  font-size: 0.88rem;
+  color: var(--clr-muted);
+  line-height: 1.6;
+  flex: 1; /* empuja el footer hacia abajo */
+}
+
+/* ── LISTA DE CARACTERÍSTICAS ── */
+.tarjeta-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tarjeta-lista li {
+  font-size: 0.82rem;
+  color: #555;
+  /* ::before: checkmark usando pseudo-elemento */
+  padding-left: 16px;
+  position: relative;
+}
+
+.tarjeta-lista li::before {
+  content: '✓';
+  color: var(--clr-brand);
+  position: absolute;
+  left: 0;
+  font-weight: bold;
+}
+
+/* ── FOOTER: precio + botón ── */
+.tarjeta-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* BOX MODEL: padding y border-top del footer */
+  padding-top: var(--space-md);
+  border-top: 1px solid #eee;
+  margin-top: var(--space-sm);
+}
+
+.tarjeta-precio {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: var(--clr-dark);
+}
+
+/* ── BOTÓN ── */
+.btn-tarjeta {
+  /* BOX MODEL: padding, border, border-radius */
+  padding: 8px 18px;
+  border: none;
+  border-radius: 6px;
+  background: var(--clr-dark);
+  color: var(--clr-brand);
+  font-weight: bold;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btn-tarjeta:hover { background: #333; }
+
+/* Variante dorada */
+.btn-oro {
+  background: var(--clr-gold);
+  color: white;
+}
+
+.btn-oro:hover { background: #e67e22; }
+
+/* ── RESPONSIVE: media query ── */
+@media (max-width: 500px) {
+  .tarjeta {
+    flex-basis: 100%; /* una sola columna en pantallas pequeñas */
+  }
+}

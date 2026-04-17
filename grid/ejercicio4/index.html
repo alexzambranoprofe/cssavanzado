@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid - Ejercicio 4: Layout de Blog</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- LAYOUT DE BLOG: header, 2 sidebars, contenido principal, footer -->
+  <div class="blog">
+
+    <header class="blog-header">
+      <h1>ADSOBarber Blog ✂️</h1>
+      <p>Consejos y tendencias de barbería</p>
+    </header>
+
+    <!-- Sidebar izquierdo: categorías -->
+    <aside class="blog-sidebar-izq">
+      <h3>Categorías</h3>
+      <ul>
+        <li>✂️ Cortes</li>
+        <li>🪒 Afeitado</li>
+        <li>🧔 Barba</li>
+        <li>💈 Tendencias</li>
+        <li>💡 Consejos</li>
+      </ul>
+    </aside>
+
+    <!-- Contenido principal: artículos -->
+    <main class="blog-contenido">
+      <article class="articulo">
+        <h2>Los 5 mejores cortes para este año</h2>
+        <p class="fecha">15 de marzo, 2024</p>
+        <p>El fade, el undercut y el crop top siguen dominando las barberías en 2024. Descubre cuál va mejor con tu tipo de rostro...</p>
+        <a href="#" class="leer-mas">Leer más →</a>
+      </article>
+
+      <article class="articulo">
+        <h2>Cómo cuidar tu barba en casa</h2>
+        <p class="fecha">10 de marzo, 2024</p>
+        <p>El secreto de una barba perfecta está en la rutina diaria. Aceites, peines y tijeras... te enseñamos todo lo que necesitas.</p>
+        <a href="#" class="leer-mas">Leer más →</a>
+      </article>
+    </main>
+
+    <!-- Sidebar derecho: populares y publicidad -->
+    <aside class="blog-sidebar-der">
+      <h3>Más populares</h3>
+      <p>📌 El fade perfecto</p>
+      <p>📌 Barba de 3 días</p>
+      <p>📌 Productos recomendados</p>
+      <div class="anuncio">
+        <p>🔥 ¡Reserva ahora!</p>
+        <p>50% off primer corte</p>
+      </div>
+    </aside>
+
+    <footer class="blog-footer">
+      <p>© 2024 ADSOBarber — Todos los derechos reservados</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>

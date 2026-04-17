@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables CSS - Ejercicio 1: Variables Básicas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="cabecera">
+    <h1>Variables CSS</h1>
+    <p>Las variables se definen una vez y se usan en todo el CSS</p>
+  </header>
+
+  <main class="contenido">
+
+    <!-- DEMO: usando las variables de color -->
+    <section class="tarjeta">
+      <h2>Colores desde variables</h2>
+      <div class="demo-colores">
+        <div class="muestra primario">--color-primario</div>
+        <div class="muestra secundario">--color-secundario</div>
+        <div class="muestra acento">--color-acento</div>
+        <div class="muestra fondo-oscuro">--color-fondo-oscuro</div>
+      </div>
+    </section>
+
+    <!-- DEMO: tipografía desde variables -->
+    <section class="tarjeta">
+      <h2>Tipografía desde variables</h2>
+      <p class="texto-sm">Texto pequeño (--fuente-sm: 0.8rem)</p>
+      <p class="texto-base">Texto base (--fuente-base: 1rem)</p>
+      <p class="texto-lg">Texto grande (--fuente-lg: 1.3rem)</p>
+      <p class="texto-xl">Título XL (--fuente-xl: 2rem)</p>
+    </section>
+
+    <!-- DEMO: espaciado desde variables -->
+    <section class="tarjeta">
+      <h2>Espaciado desde variables</h2>
+      <div class="demo-espaciado">
+        <div class="espacio-sm">padding: var(--espacio-sm) = 8px</div>
+        <div class="espacio-md">padding: var(--espacio-md) = 16px</div>
+        <div class="espacio-lg">padding: var(--espacio-lg) = 32px</div>
+      </div>
+    </section>
+
+    <!-- INSTRUCCIÓN PRÁCTICA -->
+    <section class="tarjeta instruccion">
+      <h2>💡 Prueba esto</h2>
+      <p>Abre el archivo <code>styles.css</code> y cambia el valor de <code>--color-primario</code> en <code>:root</code>. ¡Verás cómo <strong>toda la página</strong> cambia de color automáticamente!</p>
+    </section>
+
+  </main>
+
+</body>
+</html>

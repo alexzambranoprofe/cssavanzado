@@ -1,0 +1,150 @@
+/* =============================================
+   EJERCICIO 4: Variables CSS con calc()
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+/* -----------------------------------------------
+   VARIABLES BASE — el sistema completo se deriva de aquí.
+   Si cambias --espacio a 10px, toda la escala se actualiza.
+   Si cambias --fuente-base a 18px, toda la tipografía cambia.
+----------------------------------------------- */
+:root {
+  /* Unidad base de espaciado */
+  --espacio: 8px;
+
+  /* Escala de espaciado derivada con calc() */
+  --espacio-xs: calc(var(--espacio) * 0.5);  /* 4px */
+  --espacio-sm: calc(var(--espacio) * 1);    /* 8px */
+  --espacio-md: calc(var(--espacio) * 2);    /* 16px */
+  --espacio-lg: calc(var(--espacio) * 3);    /* 24px */
+  --espacio-xl: calc(var(--espacio) * 5);    /* 40px */
+
+  /* Tamaño de fuente base */
+  --fuente-base: 1rem; /* = 16px */
+
+  /* Escala tipográfica derivada */
+  --fuente-xs:  calc(var(--fuente-base) * 0.75);   /* 12px */
+  --fuente-sm:  calc(var(--fuente-base) * 0.875);  /* 14px */
+  --fuente-lg:  calc(var(--fuente-base) * 1.25);   /* 20px */
+  --fuente-xl:  calc(var(--fuente-base) * 1.5);    /* 24px */
+  --fuente-2xl: calc(var(--fuente-base) * 2);      /* 32px */
+
+  /* Colores */
+  --primario: #20b2aa;
+  --oscuro:   #111;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  /* Usamos la variable de espaciado para el padding del body */
+  padding: var(--espacio-xl);
+}
+
+h1 {
+  text-align: center;
+  font-size: var(--fuente-2xl);
+  margin-bottom: var(--espacio-sm);
+  color: #111;
+}
+
+h1 code { font-size: 1.5rem; color: #20b2aa; }
+.intro { text-align: center; color: #555; margin-bottom: var(--espacio-xl); line-height: 1.6; }
+.intro code { background: #ddd; padding: 2px 5px; border-radius: 3px; }
+.nota { color: #888; font-size: var(--fuente-sm); margin-bottom: var(--espacio-md); font-style: italic; }
+.nota code { color: #e74c3c; background: #fee; padding: 2px 5px; border-radius: 3px; }
+
+.tarjeta {
+  background: white;
+  border-radius: var(--espacio-md); /* radio = 16px */
+  padding: var(--espacio-xl);       /* padding = 40px */
+  margin-bottom: var(--espacio-lg); /* margin = 24px */
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.tarjeta > h2 {
+  font-size: var(--fuente-lg);
+  color: #2c3e50;
+  margin-bottom: var(--espacio-md);
+  padding-bottom: var(--espacio-sm);
+  border-bottom: 2px solid #eee;
+}
+
+/* -----------------------------------------------
+   DEMO DE ESPACIADO
+   Cada caja usa la variable de padding correspondiente.
+   La altura visual muestra la diferencia de tamaño.
+----------------------------------------------- */
+.demo-espaciado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-xs); /* gap = 4px */
+}
+
+.demo-espaciado div {
+  background: var(--primario);
+  color: white;
+  font-size: var(--fuente-xs); /* 12px */
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Cada caja muestra un nivel diferente de padding */
+.esp-xs  { padding: var(--espacio-xs) var(--espacio-md); }
+.esp-sm  { padding: var(--espacio-sm) var(--espacio-md); }
+.esp-md  { padding: var(--espacio-md); background: #17918a; }
+.esp-lg  { padding: var(--espacio-lg); background: #0f6460; }
+.esp-xl  { padding: var(--espacio-xl); background: #084040; }
+
+/* -----------------------------------------------
+   GALERÍA DE TARJETAS
+   Usa el sistema de espaciado en gap y padding.
+----------------------------------------------- */
+.galeria-calc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espacio-md); /* gap = 16px */
+}
+
+.tarjeta-calc {
+  flex: 1 1 200px;
+  background: #f8f9fa;
+  border: 1px solid #e0e0e0;
+  border-radius: var(--espacio-sm); /* radio = 8px */
+  padding: var(--espacio-lg);       /* padding = 24px */
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio-sm); /* gap = 8px entre elementos */
+}
+
+.tarjeta-calc h3 { color: var(--oscuro); font-size: var(--fuente-lg); }
+.tarjeta-calc p  { color: #666; font-size: var(--fuente-sm); line-height: 1.6; flex: 1; }
+
+.btn-calc {
+  background: var(--oscuro);
+  color: aquamarine;
+  border: none;
+  /* Padding también usa el sistema */
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--espacio-xs);
+  font-size: var(--fuente-sm);
+  font-weight: bold;
+  cursor: pointer;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.btn-calc:hover { background: #333; }
+
+/* -----------------------------------------------
+   ESCALA TIPOGRÁFICA
+   Cada nivel usa su variable de fuente derivada.
+----------------------------------------------- */
+.tipo-xs   { font-size: var(--fuente-xs);   color: #aaa; margin: 4px 0; }
+.tipo-sm   { font-size: var(--fuente-sm);   color: #888; margin: 4px 0; }
+.tipo-base { font-size: var(--fuente-base); color: #555; margin: 6px 0; font-weight: bold; }
+.tipo-lg   { font-size: var(--fuente-lg);   color: #333; margin: 6px 0; }
+.tipo-xl   { font-size: var(--fuente-xl);   color: #222; margin: 6px 0; }
+.tipo-2xl  { font-size: var(--fuente-2xl);  color: var(--primario); margin: 6px 0; font-weight: bold; }

@@ -1,0 +1,134 @@
+/* =============================================
+   EJERCICIO 4: Flexbox - Navbar Profesional
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+/* Reset básico para quitar márgenes del navegador */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3ebeb;
+}
+
+/* -----------------------------------------------
+   NAVBAR - Contenedor principal
+   display: flex → los hijos (logo y menú) se ponen en fila
+   justify-content: space-between → logo a la izquierda,
+     menú a la derecha, con todo el espacio entre ellos
+   align-items: center → centra verticalmente ambos
+----------------------------------------------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #111;
+  padding: 0 40px;
+  height: 65px;
+  /* box-shadow: sombra sutil para que el navbar se vea elevado */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* -----------------------------------------------
+   LOGO
+   No necesita propiedades flex especiales,
+   solo estilo visual.
+----------------------------------------------- */
+.navbar-logo {
+  color: aquamarine;
+  font-size: 1.4rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* -----------------------------------------------
+   MENÚ DE NAVEGACIÓN
+   También es un contenedor flex para organizar sus links.
+   gap: espacio uniforme entre cada link del menú.
+   (flexbox dentro de flexbox = anidamiento flex)
+----------------------------------------------- */
+.navbar-menu {
+  display: flex;        /* los links se ponen en fila */
+  align-items: center;  /* centra los links verticalmente */
+  gap: 30px;            /* 30px de espacio entre cada link */
+  list-style: none;
+}
+
+/* -----------------------------------------------
+   LINKS DE NAVEGACIÓN
+   text-decoration: none → quita el subrayado por defecto
+   transition → hace que el cambio de color sea suave (0.2s)
+----------------------------------------------- */
+.nav-link {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 5px 0;
+  /* transition: define qué propiedad animar, duración, tipo de curva */
+  transition: color 0.2s ease, opacity 0.2s ease;
+  border-bottom: 2px solid transparent; /* borde invisible que se activa en hover */
+}
+
+/* Estado hover: cambia el color al pasar el mouse */
+.nav-link:hover {
+  color: aquamarine;
+  border-bottom-color: aquamarine; /* muestra el borde inferior */
+}
+
+/* Estado activo: el link de la página actual */
+.nav-link.activo {
+  color: aquamarine;
+  font-weight: bold;
+}
+
+/* -----------------------------------------------
+   CONTENIDO DE LA PÁGINA
+----------------------------------------------- */
+.contenido {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.contenido h1 {
+  color: #111;
+  margin-bottom: 15px;
+}
+
+.contenido p {
+  color: #555;
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+.contenido code {
+  background: #e0e0e0;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9rem;
+  color: #c0392b;
+}
+
+/* Tarjeta de información para mostrar el resumen */
+.tarjeta-info {
+  background: white;
+  border-radius: 8px;
+  padding: 20px 25px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.tarjeta-info h2 {
+  color: #2c3e50;
+  margin-bottom: 15px;
+}
+
+.tarjeta-info li {
+  margin-bottom: 10px;
+  line-height: 1.5;
+  color: #444;
+}

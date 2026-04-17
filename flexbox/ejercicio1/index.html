@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flexbox - Ejercicio 1: Dirección y Alineación</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Flexbox: Dirección y Alineación</h1>
+    <p class="intro">
+      Flexbox organiza elementos en una sola fila o columna. Practica cambiando
+      las propiedades del contenedor.
+    </p>
+
+    <!-- SECCIÓN 1: flex-direction row (por defecto) -->
+    <section>
+      <h2>flex-direction: row (horizontal)</h2>
+      <div class="contenedor fila">
+        <div class="caja">UNO</div>
+        <div class="caja">DOS</div>
+        <div class="caja">TRES</div>
+        <div class="caja">4</div>
+        <div class="caja">5</div>
+        <div class="caja">6</div>
+        <div class="caja">7</div>
+        <div class="caja">8</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: flex-direction column (vertical) -->
+    <section>
+      <h2>flex-direction: column (vertical)</h2>
+      <div class="contenedor columna">
+        <div class="caja">1</div>
+        <div class="caja">2</div>
+        <div class="caja">3</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: justify-content - alineación en el eje principal -->
+    <section>
+      <h2>justify-content: space-between</h2>
+      <div class="contenedor fila jc-space-between">
+        <div class="caja">A</div>
+        <div class="caja">B</div>
+        <div class="caja">C</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: justify-content center -->
+    <section>
+      <h2>justify-content: center</h2>
+      <div class="contenedor fila jc-center">
+        <div class="caja">A</div>
+        <div class="caja">B</div>
+        <div class="caja">C</div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: align-items - alineación en el eje cruzado -->
+    <section>
+      <h2>align-items: center (cajas de distinta altura)</h2>
+      <div class="contenedor fila ai-center">
+        <div class="caja alta">Alta</div>
+        <div class="caja">Normal</div>
+        <div class="caja baja">Baja</div>
+      </div>
+    </section>
+  </body>
+</html>

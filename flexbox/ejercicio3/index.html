@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flexbox - Ejercicio 3: Grow, Shrink y Basis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Flexbox: flex-grow, flex-shrink, flex-basis</h1>
+  <p class="intro">Estas propiedades controlan cómo los elementos crecen o se encogen para ocupar el espacio disponible.</p>
+
+  <!-- FLEX-GROW: cómo se reparte el espacio sobrante -->
+  <section>
+    <h2>flex-grow — cómo crecer para llenar el espacio</h2>
+    <div class="contenedor">
+      <!-- grow: 1 → toma 1 parte del espacio -->
+      <div class="item grow-1">grow: 1</div>
+      <!-- grow: 2 → toma 2 partes (el doble que el anterior) -->
+      <div class="item grow-2">grow: 2</div>
+      <!-- grow: 1 → toma 1 parte del espacio -->
+      <div class="item grow-1">grow: 1</div>
+    </div>
+  </section>
+
+  <!-- FLEX-BASIS: tamaño base antes de crecer/encoger -->
+  <section>
+    <h2>flex-basis — tamaño inicial del elemento</h2>
+    <div class="contenedor">
+      <div class="item basis-100">basis: 100px</div>
+      <div class="item basis-200">basis: 200px</div>
+      <div class="item basis-auto">basis: auto</div>
+    </div>
+  </section>
+
+  <!-- LAYOUT CLÁSICO: barra lateral + contenido principal -->
+  <section>
+    <h2>Caso real: Sidebar (flex: 0 0 250px) + Contenido (flex: 1)</h2>
+    <div class="contenedor layout-pagina">
+      <!-- La barra lateral no crece ni se encoge, siempre mide 250px -->
+      <aside class="barra-lateral">
+        <h3>Menú</h3>
+        <ul>
+          <li>Inicio</li>
+          <li>Servicios</li>
+          <li>Reservas</li>
+          <li>Contacto</li>
+        </ul>
+      </aside>
+      <!-- El contenido principal ocupa TODO el espacio restante -->
+      <main class="contenido-principal">
+        <h3>Contenido Principal</h3>
+        <p>Este área ocupa todo el espacio que le sobre después de la barra lateral gracias a <code>flex: 1</code>.</p>
+      </main>
+    </div>
+  </section>
+
+</body>
+</html>

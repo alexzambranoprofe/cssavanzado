@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Repaso - Ejercicio 1: Selectores Avanzados</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Repaso: Selectores CSS Avanzados</h1>
+    <p class="intro">
+      Revisamos los selectores básicos y aprendemos los pseudo-selectores y
+      pseudo-elementos.
+    </p>
+
+    <!-- SELECTORES DE ESTADO -->
+    <section>
+      <h2>:hover y :focus — estados del elemento</h2>
+      <input type="text" placeholder="Escribe algo (prueba :focus)" />
+      <button class="btn-hover">Pasa el mouse (:hover)</button>
+    </section>
+
+    <!-- NTH-CHILD: seleccionar por posición -->
+    <section>
+      <h2>:nth-child() — seleccionar por posición</h2>
+      <ul class="lista-nth">
+        <li>Elemento 1</li>
+        <li>Elemento 2 (par)</li>
+        <li>Elemento 3</li>
+        <li>Elemento 4 (par)</li>
+        <li>Elemento 5</li>
+        <li>Elemento 6 (par)</li>
+        <li>Elemento 5</li>
+        <li>Elemento 6 (par)</li>
+        <li>Elemento 5</li>
+        <li>Elemento 6 (par)</li>
+        <li>Elemento 5</li>
+      </ul>
+    </section>
+
+    <!-- FIRST Y LAST CHILD -->
+    <section>
+      <h2>:first-child y :last-child — primero y último</h2>
+      <div class="contenedor-flechas">
+        <div class="item-flecha">Primero</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Medio</div>
+        <div class="item-flecha">Último</div>
+      </div>
+    </section>
+
+    <!-- PSEUDO-ELEMENTOS: ::before y ::after -->
+    <section>
+      <h2>::before y ::after — contenido decorativo</h2>
+      <p class="con-comillas">El mejor barbero de la ciudad, sin duda.</p>
+      <div class="con-icono">✂️ Servicio disponible las 24 horas</div>
+      <ul class="lista-iconos">
+        <li>Corte clásico profesional</li>
+        <li>Afeitado con navaja caliente</li>
+        <li>Diseño de barba premium</li>
+      </ul>
+    </section>
+  </body>
+</html>

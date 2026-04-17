@@ -1,0 +1,153 @@
+/* =============================================
+   EJERCICIO 2: CSS @keyframes — Animaciones
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #1a1a2e;
+  color: white;
+  padding: 30px;
+}
+
+h1 { text-align: center; color: aquamarine; margin-bottom: 10px; }
+.intro { text-align: center; color: #aaa; margin-bottom: 35px; }
+.intro code { color: #f1c40f; }
+
+section {
+  background: #16213e;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  border: 1px solid #0f3460;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #0f3460;
+  padding: 6px 14px;
+  border-radius: 4px;
+  color: aquamarine;
+  align-self: flex-start;
+}
+
+.nota {
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: #f1c40f;
+  background: rgba(241, 196, 15, 0.1);
+  padding: 5px 12px;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   @keyframes REBOTE
+   Define los pasos de la animación.
+   0%   → posición inicial (arriba)
+   50%  → en el suelo (abajo)
+   100% → vuelve arriba (= 0%)
+
+   transform: translateY() mueve verticalmente:
+   · valor positivo → baja
+   · valor negativo → sube
+----------------------------------------------- */
+@keyframes rebote {
+  0%   { transform: translateY(0); }
+  50%  { transform: translateY(80px); } /* baja 80px */
+  100% { transform: translateY(0); }    /* vuelve al inicio */
+}
+
+.escena {
+  height: 130px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.pelota-rebote {
+  width: 50px;
+  height: 50px;
+  background: #e74c3c;
+  border-radius: 50%; /* círculo */
+
+  /* Aplicamos la animación: */
+  animation-name: rebote;         /* nombre del @keyframes */
+  animation-duration: 0.8s;      /* dura 0.8 segundos por ciclo */
+  animation-iteration-count: infinite; /* se repite infinitas veces */
+  animation-timing-function: ease-in; /* accelera al caer (más realista) */
+}
+
+/* -----------------------------------------------
+   @keyframes FADE IN
+   Hace que un elemento aparezca gradualmente.
+   opacity: 0 = invisible | opacity: 1 = visible
+   transform: translateY(-20px) → empieza 20px arriba
+----------------------------------------------- */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;             /* completamente invisible */
+    transform: translateY(-20px); /* empieza 20px arriba */
+  }
+  100% {
+    opacity: 1;             /* completamente visible */
+    transform: translateY(0); /* posición normal */
+  }
+}
+
+.texto-fade {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: aquamarine;
+  padding: 20px;
+  text-align: center;
+
+  /* animation: es la abreviatura de todas las propiedades */
+  /* nombre | duración | timing | delay | iteraciones */
+  animation: fadeIn 1.5s ease forwards;
+  /* forwards → al terminar, mantiene el estado final */
+}
+
+/* -----------------------------------------------
+   @keyframes PULSO
+   El elemento crece y encoge repetidamente.
+   Muy usado en notificaciones, botones de alerta, etc.
+----------------------------------------------- */
+@keyframes pulso {
+  0%   { transform: scale(1); }     /* tamaño normal */
+  50%  { transform: scale(1.3); }  /* 30% más grande */
+  100% { transform: scale(1); }    /* vuelve al tamaño normal */
+}
+
+.circulo-pulso {
+  width: 80px;
+  height: 80px;
+  background: #8e44ad;
+  border-radius: 50%;
+  border: 4px solid #c39bd3;
+
+  animation: pulso 1.2s ease-in-out infinite;
+  /* ease-in-out → suave al inicio y al final */
+}
+
+/* -----------------------------------------------
+   @keyframes ROTACIÓN
+   Rota el elemento 360° en sentido horario.
+   animation-timing-function: linear → velocidad constante,
+   sin esto el giro se vería como si "frenara" entre ciclos.
+----------------------------------------------- */
+@keyframes rotar {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); } /* vuelta completa */
+}
+
+.estrella-girar {
+  font-size: 3rem;
+  display: inline-block;
+  animation: rotar 2s linear infinite;
+  /* linear es CLAVE aquí → giro suave y constante */
+}

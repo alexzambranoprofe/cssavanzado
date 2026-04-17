@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grid - Ejercicio 5: Galería Responsiva</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Galería Responsiva con Grid</h1>
+  <p class="intro">Con <code>auto-fill</code> y <code>minmax()</code> el número de columnas se adapta automáticamente al ancho de la pantalla, ¡sin media queries!</p>
+
+  <!-- La galería ajusta sus columnas sola según el ancho disponible -->
+  <div class="galeria">
+    <div class="foto f1">
+      <span class="etiqueta">Corte Fade</span>
+    </div>
+    <div class="foto f2">
+      <span class="etiqueta">Barba Clásica</span>
+    </div>
+    <div class="foto f3">
+      <span class="etiqueta">Afeitado</span>
+    </div>
+    <div class="foto f4">
+      <span class="etiqueta">Undercut</span>
+    </div>
+    <div class="foto f5">
+      <span class="etiqueta">Degradado</span>
+    </div>
+    <div class="foto f6">
+      <span class="etiqueta">Pompadour</span>
+    </div>
+    <div class="foto f7">
+      <span class="etiqueta">Texturizado</span>
+    </div>
+    <div class="foto f8">
+      <span class="etiqueta">Crop Top</span>
+    </div>
+    <div class="foto f9">
+      <span class="etiqueta">Buzz Cut</span>
+    </div>
+  </div>
+
+  <!-- Explicación del código clave -->
+  <div class="explicacion">
+    <h2>¿Cómo funciona?</h2>
+    <pre><code>grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));</code></pre>
+    <ul>
+      <li><strong>repeat(auto-fill, ...)</strong> → Crea tantas columnas como quepan en el ancho disponible</li>
+      <li><strong>minmax(200px, 1fr)</strong> → Cada columna mide mínimo 200px y máximo 1fr (todo el espacio sobrante)</li>
+      <li>Resultado: En pantalla grande → muchas columnas. En móvil → menos columnas. ¡Automático!</li>
+    </ul>
+  </div>
+
+</body>
+</html>

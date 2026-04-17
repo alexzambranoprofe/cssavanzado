@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive - Ejercicio 4: Grid Responsivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Grid Responsivo con auto-fill</h1>
+  <p class="intro">
+    Este grid se adapta solo a cualquier pantalla usando<br>
+    <code>repeat(auto-fill, minmax(280px, 1fr))</code><br>
+    ¡Sin ninguna media query!
+  </p>
+
+  <div class="grid-servicios">
+
+    <div class="servicio-card">
+      <div class="servicio-icon">✂️</div>
+      <h2>Corte Clásico</h2>
+      <p>Nuestro corte más solicitado. Perfecto para cualquier ocasión.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$25.000</span>
+        <button class="servicio-btn">Reservar</button>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">🪒</div>
+      <h2>Afeitado Navaja</h2>
+      <p>Experiencia premium. Navaja caliente, toalla fría, aceite hidratante.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$35.000</span>
+        <button class="servicio-btn">Reservar</button>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">🧔</div>
+      <h2>Diseño de Barba</h2>
+      <p>Perfilado y diseño a tu medida. Usamos los mejores aceites.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$20.000</span>
+        <button class="servicio-btn">Reservar</button>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">💈</div>
+      <h2>Tratamiento Capilar</h2>
+      <p>Mascarillas y sueros para fortalecer y dar brillo a tu cabello.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$45.000</span>
+        <button class="servicio-btn">Reservar</button>
+      </div>
+    </div>
+
+    <div class="servicio-card">
+      <div class="servicio-icon">⭐</div>
+      <h2>Combo Completo</h2>
+      <p>Corte + afeitado + barba + hidratación. El pack definitivo.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$65.000</span>
+        <button class="servicio-btn">Reservar</button>
+      </div>
+    </div>
+
+    <div class="servicio-card destacado">
+      <div class="servicio-icon">🎁</div>
+      <h2>Paquete VIP</h2>
+      <p>Todos los servicios + copa de bienvenida + regalo sorpresa.</p>
+      <div class="servicio-footer">
+        <span class="servicio-precio">$90.000</span>
+        <button class="servicio-btn btn-vip">Reservar</button>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+/* =============================================
+   REPASO EJERCICIO 1: Selectores Avanzados
+   ADSO - Clase de CSS Avanzado
+
+   Repasamos: elemento, .clase, #id
+   Aprendemos: :hover, :focus, :nth-child, ::before, ::after
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  padding: 25px;
+}
+
+h1 {
+  text-align: center;
+  color: #111;
+  margin-bottom: 10px;
+}
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 22px;
+  margin-bottom: 22px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   :hover — se activa cuando el mouse está encima
+   REPASO: .clase y elemento también se combinan aquí.
+----------------------------------------------- */
+.btn-hover {
+  padding: 10px 22px;
+  background: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  align-self: flex-start;
+  /* transition suaviza el cambio al activar :hover */
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+/* :hover → aplica cuando el mouse está encima del elemento */
+.btn-hover:hover {
+  background: rgb(240, 29, 173);
+  font-size: 1.2rem;
+  color: #111;
+  transform: scale(1.05);
+}
+
+/* -----------------------------------------------
+   :focus — se activa cuando el elemento tiene el foco
+   (cuando haces clic en él o navegas con Tab).
+   Muy importante para ACCESIBILIDAD — siempre estilar :focus.
+----------------------------------------------- */
+input[type="text"] {
+  padding: 10px 14px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none; /* quitamos el outline del navegador */
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  width: 100%;
+  max-width: 350px;
+}
+
+/* :focus → aplica cuando el input está activo (usuario escribe) */
+input[type="text"]:focus {
+  border-color: #20b2aa; /* cambia el borde a aquamarine */
+  box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.2); /* halo exterior */
+}
+
+/* -----------------------------------------------
+   :nth-child() — selecciona elementos por su posición
+   :nth-child(even) → elementos pares (2, 4, 6...)
+   :nth-child(odd)  → elementos impares (1, 3, 5...)
+   :nth-child(3)    → exactamente el tercero
+   :nth-child(3n)   → cada tercero (3, 6, 9...)
+----------------------------------------------- */
+.lista-nth {
+  list-style: none;
+  padding: 0;
+}
+
+.lista-nth li {
+  padding: 10px 15px;
+  border-radius: 4px;
+  margin-bottom: 4px;
+  background: #f5f5f5; /* todos los impares: gris claro */
+  color: #333;
+}
+
+/* :nth-child(even) → los elementos en posición PAR (2, 4, 6) */
+.lista-nth li:nth-child(even) {
+  background: #20b2aa; /* aquamarine */
+  color: white;
+}
+
+/* :first-child → el primer elemento de la lista */
+.lista-nth li:first-child {
+  border-left: 4px solid #e74c3c;
+  font-weight: bold;
+}
+
+/* :last-child → el último elemento */
+.lista-nth li:last-child {
+  border-right: 4px solid #c1c757;
+  font-weight: bold;
+}
+
+/* -----------------------------------------------
+   :first-child y :last-child en un flex container
+----------------------------------------------- */
+.contenedor-flechas {
+  display: flex;
+  gap: 8px;
+}
+
+.item-flecha {
+  flex: 1;
+  padding: 12px;
+  background: #ecf0f1;
+  text-align: center;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #555;
+}
+
+/* :first-child → aplica al PRIMER hijo directo */
+.item-flecha:first-child {
+  background: #d7f206;
+  color: blue;
+}
+
+/* :last-child → aplica al ÚLTIMO hijo directo */
+.item-flecha:last-child {
+  background: #e74c3c;
+  color: white;
+}
+
+/* -----------------------------------------------
+   ::before y ::after — PSEUDO-ELEMENTOS
+   Crean un elemento "virtual" antes o después del contenido.
+   Son invisibles en el HTML, pero visibles en el CSS.
+   SIEMPRE necesitan la propiedad content: ""
+   (puede estar vacía si solo es decorativa).
+----------------------------------------------- */
+
+/* Comillas decorativas con ::before y ::after */
+.con-comillas {
+  font-size: 1.05rem;
+  color: #555;
+  font-style: italic;
+  padding: 0 30px;
+  position: relative;
+}
+
+/* ::before crea contenido ANTES del elemento */
+.con-comillas::before {
+  content: '"'; /* el texto que aparece antes */
+  color: aquamarine;
+  font-size: 2.5rem;
+  line-height: 1;
+  position: absolute;
+  left: 0;
+  top: -5px;
+}
+
+/* ::after crea contenido DESPUÉS del elemento */
+.con-comillas::after {
+  content: '"'; /* el texto que aparece después */
+  color: aquamarine;
+  font-size: 2.5rem;
+  line-height: 1;
+  position: absolute;
+  right: 0;
+  bottom: -15px;
+}
+
+/* -----------------------------------------------
+   Lista con iconos usando ::before
+   En lugar de usar el list-style por defecto,
+   ponemos un emoji/carácter personalizado.
+----------------------------------------------- */
+.lista-iconos {
+  list-style: none; /* quita el punto/número por defecto */
+  padding-left: 20px;
+}
+
+.lista-iconos li {
+  padding: 6px 0;
+  color: #444;
+  position: relative;
+}
+
+/* ::before agrega un ✓ verde antes de cada ítem */
+.lista-iconos li::after {
+  content: "✓"; /* carácter que se inserta */
+  color: #27ae60;
+  font-weight: bold;
+  position: absolute;
+  left: 280px;
+}

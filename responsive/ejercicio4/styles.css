@@ -1,0 +1,148 @@
+/* =============================================
+   EJERCICIO 4: Grid Responsivo
+   ADSO - Clase de CSS Avanzado
+
+   Técnica principal: repeat(auto-fill, minmax())
+   El grid se adapta solo SIN media queries.
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4f8;
+  padding: 25px;
+}
+
+h1 { text-align: center; color: #111; margin-bottom: 10px; }
+
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+  line-height: 1.8;
+}
+
+.intro code {
+  font-family: monospace;
+  background: #dde;
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+/* -----------------------------------------------
+   GRID PRINCIPAL — SE ADAPTA SOLO
+   Compara cómo funciona:
+
+   repeat(auto-fill, minmax(280px, 1fr))
+   │      │          │       │     └─ máximo: 1fr (ocupa el sobrante)
+   │      │          └───────┴─── mínimo: 280px (no se hace más pequeño)
+   │      └──────────── llena tantas columnas como quepan
+   └─────────────────── función de repetición de grid
+
+   ¿Diferencia entre auto-fill y auto-fit?
+   - auto-fill: crea columnas vacías si no hay suficientes elementos
+   - auto-fit: estira los elementos existentes para llenar el espacio
+   Para galerías de tarjetas, auto-fill generalmente se ve mejor.
+----------------------------------------------- */
+.grid-servicios {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* -----------------------------------------------
+   TARJETA DE SERVICIO
+   Cada tarjeta es un flex container en columna para
+   que el footer (precio + botón) quede siempre abajo.
+----------------------------------------------- */
+.servicio-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column; /* organiza icon, título, desc y footer en columna */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.servicio-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.13);
+}
+
+/* Ícono con fondo oscuro */
+.servicio-icon {
+  background: #111;
+  font-size: 2.8rem;
+  text-align: center;
+  padding: 30px;
+}
+
+/* Contenido de la tarjeta */
+.servicio-card h2 {
+  font-size: 1.1rem;
+  color: #111;
+  padding: 18px 18px 6px;
+}
+
+.servicio-card p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 0 18px;
+  flex: 1; /* crece para que el footer quede al fondo */
+}
+
+/* -----------------------------------------------
+   FOOTER DE LA TARJETA
+   Flexbox para precio a la izquierda, botón a la derecha.
+   margin-top: auto empujaría hacia abajo, pero como
+   el párrafo tiene flex: 1, eso ya lo hace automáticamente.
+----------------------------------------------- */
+.servicio-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 18px;
+  border-top: 1px solid #f0f0f0;
+  margin-top: 15px;
+}
+
+.servicio-precio {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.servicio-btn {
+  background: #111;
+  color: aquamarine;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.servicio-btn:hover { background: #333; }
+
+/* Tarjeta destacada (VIP) */
+.destacado {
+  border: 2px solid aquamarine;
+}
+
+.destacado .servicio-icon { background: #0d6b6b; }
+
+.btn-vip {
+  background: aquamarine;
+  color: #111;
+}
+
+.btn-vip:hover { background: #7fffed; }

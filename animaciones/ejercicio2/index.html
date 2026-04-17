@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animaciones - Ejercicio 2: @keyframes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>CSS @keyframes — Animaciones</h1>
+  <p class="intro">Con <code>@keyframes</code> definimos los pasos de una animación. La propiedad <code>animation</code> la aplica al elemento.</p>
+
+  <!-- REBOTE: animación vertical -->
+  <section>
+    <h2>Animación: rebote (bounce)</h2>
+    <div class="escena">
+      <div class="pelota-rebote"></div>
+    </div>
+    <p class="nota">@keyframes rebote → transform: translateY()</p>
+  </section>
+
+  <!-- FADE IN: aparece gradualmente -->
+  <section>
+    <h2>Animación: aparecer (fade-in)</h2>
+    <div class="texto-fade">
+      ✂️ Bienvenido a ADSOBarber
+    </div>
+    <p class="nota">@keyframes fadeIn → opacity de 0 a 1</p>
+  </section>
+
+  <!-- PULSO: crece y encoge -->
+  <section>
+    <h2>Animación: pulso (pulse)</h2>
+    <div class="circulo-pulso"></div>
+    <p class="nota">@keyframes pulso → transform: scale()</p>
+  </section>
+
+  <!-- ROTACIÓN continua -->
+  <section>
+    <h2>Animación: rotación continua</h2>
+    <div class="estrella-girar">⭐</div>
+    <p class="nota">@keyframes rotar → transform: rotate(360deg)</p>
+  </section>
+
+</body>
+</html>

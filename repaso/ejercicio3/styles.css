@@ -1,0 +1,218 @@
+/* =============================================
+   REPASO EJERCICIO 3: Formulario Estilizado
+   ADSO - Clase de CSS Avanzado
+
+   Repasa: Box Model (padding, border, margin)
+   Repasa: Colores, tipografía
+   Nuevo: Estilar inputs, selects, textareas
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3ebeb;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* -----------------------------------------------
+   LAYOUT PRINCIPAL — dos paneles lado a lado
+   Flexbox para poner info y formulario en fila.
+----------------------------------------------- */
+.pagina {
+  display: flex;
+  max-width: 900px;
+  width: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+/* -----------------------------------------------
+   PANEL IZQUIERDO — información
+   BOX MODEL: padding para espacio interior.
+----------------------------------------------- */
+.panel-info {
+  background: #111;
+  color: white;
+  /* padding: espacio entre el borde y el contenido (box model) */
+  padding: 50px 35px;
+  flex: 0 0 300px; /* ancho fijo de 300px */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-info h1 {
+  color: aquamarine;
+  font-size: 1.8rem;
+  /* letter-spacing: separación entre letras */
+  letter-spacing: 1px;
+}
+
+.panel-desc {
+  color: #aaa;
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.panel-lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.panel-lista li {
+  color: #ccc;
+  font-size: 0.9rem;
+  /* padding: box model — espacio interno */
+  padding: 10px 15px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  border-left: 3px solid aquamarine;
+}
+
+/* -----------------------------------------------
+   PANEL DERECHO — formulario
+----------------------------------------------- */
+.panel-form {
+  background: white;
+  padding: 45px 40px;
+  flex: 1;
+}
+
+.panel-form h2 {
+  font-size: 1.5rem;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.form-subtitulo {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 28px;
+}
+
+/* -----------------------------------------------
+   FORMULARIO — distribución vertical de campos
+----------------------------------------------- */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 20px; /* espacio entre campos */
+}
+
+/* Fila con dos campos en paralelo */
+.fila-campos {
+  display: flex;
+  gap: 15px; /* gap entre los dos inputs de la fila */
+}
+
+.fila-campos .campo {
+  flex: 1; /* cada campo ocupa la mitad */
+}
+
+/* -----------------------------------------------
+   CAMPO INDIVIDUAL
+   Un campo es: label + input/select/textarea
+----------------------------------------------- */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; /* espacio entre el label y el input */
+}
+
+/* -----------------------------------------------
+   LABEL
+   font-weight y color para diferenciar del placeholder.
+----------------------------------------------- */
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #333;
+  /* letter-spacing: ayuda a distinguir el label del input */
+  letter-spacing: 0.02em;
+}
+
+/* -----------------------------------------------
+   INPUT, SELECT, TEXTAREA
+   El Box Model es clave para que los campos se vean bien:
+   - padding: espacio interno para que el texto no toque el borde
+   - border: el borde visual del campo
+   - border-radius: esquinas redondeadas
+
+   border: 2px solid #ddd →
+     2px = grosor (box model: borde)
+     solid = estilo de línea
+     #ddd = color del borde
+----------------------------------------------- */
+.input {
+  padding: 11px 14px; /* box model: padding interno del input */
+  border: 2px solid #ddd; /* box model: borde del campo */
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit; /* heredar la fuente del body */
+  color: #333;
+  background: #fafafa;
+  /* outline: none quita el borde azul por defecto del navegador */
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;
+}
+
+/* Estilo del texto placeholder (texto de ayuda) */
+.input::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* -----------------------------------------------
+   :focus — cuando el usuario hace clic en el campo
+   Cambia el borde y agrega un halo exterior.
+   Esto mejora la ACCESIBILIDAD (saber qué campo está activo).
+----------------------------------------------- */
+.input:focus {
+  border-color: #20b2aa;  /* borde aquamarine al hacer clic */
+  background: white;
+  /* box-shadow simula un "halo" alrededor del campo:
+     0px de desplazamiento x/y, 0px blur, 4px spread, color con opacidad */
+  box-shadow: 0 0 0 3px rgba(32, 178, 170, 0.18);
+}
+
+/* TEXTAREA — hereda los estilos de .input pero con altura */
+.textarea {
+  resize: vertical; /* solo se puede redimensionar verticalmente */
+  min-height: 100px;
+  line-height: 1.5;
+}
+
+/* -----------------------------------------------
+   BOTÓN SUBMIT
+   Box Model completo:
+   - padding: espacio interno del botón
+   - border: none (sin borde)
+   - border-radius: esquinas redondeadas
+   - margin-top: espacio encima del botón
+----------------------------------------------- */
+.btn-submit {
+  width: 100%;
+  padding: 14px; /* box model: padding generoso para botón grande */
+  background: #111;
+  color: aquamarine;
+  border: none; /* sin borde */
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover   { background: #333; }
+.btn-submit:active  { transform: scale(0.99); } /* leve "presión" al hacer clic */

@@ -1,0 +1,172 @@
+/* =============================================
+   EJERCICIO 1: CSS Transitions — Transiciones
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  padding: 30px;
+}
+
+h1 { text-align: center; color: #111; margin-bottom: 10px; }
+.intro { text-align: center; color: #555; margin-bottom: 35px; line-height: 1.6; }
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  color: #333;
+}
+
+/* -----------------------------------------------
+   BOTÓN BASE
+----------------------------------------------- */
+.btn {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* -----------------------------------------------
+   TRANSITION DE COLOR
+   transition: propiedad duración timing-function;
+   - propiedad: qué cambia (background-color, color, all...)
+   - duración: cuánto tiempo tarda (0.3s = 300 milisegundos)
+   - timing-function: curva de velocidad
+     · ease → empieza lento, acelera, termina lento (más natural)
+     · linear → velocidad constante
+     · ease-in → empieza lento
+     · ease-out → termina lento
+----------------------------------------------- */
+.btn-color {
+  background: #2c3e50;
+  color: white;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  /* sin "transition" el cambio sería instantáneo */
+}
+
+.btn-color:hover {
+  background: aquamarine;
+  color: #111;
+}
+
+/* -----------------------------------------------
+   TRANSITION CON TRANSFORM
+   transform: scale(1.15) → agranda el elemento 15%.
+   No afecta el flujo del documento (no mueve otros elementos).
+   Ideal para efectos hover en botones y tarjetas.
+----------------------------------------------- */
+.btn-scale {
+  background: #8e44ad;
+  color: white;
+  /* Animamos tanto el transform como la sombra */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-scale:hover {
+  transform: scale(1.15); /* agranda 15% */
+  box-shadow: 0 8px 20px rgba(142, 68, 173, 0.4);
+}
+
+/* -----------------------------------------------
+   TRANSICIÓN DE BORDER-RADIUS
+   Útil para animar formas de cuadrado a círculo.
+----------------------------------------------- */
+.caja-forma {
+  width: 120px;
+  height: 120px;
+  background: #e74c3c;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  /* Animamos border-radius, fondo y rotación */
+  transition: border-radius 0.4s ease, background-color 0.4s ease, transform 0.4s ease;
+}
+
+.caja-forma:hover {
+  border-radius: 50%; /* cuadrado → círculo */
+  background: #27ae60;
+  transform: rotate(45deg); /* gira 45 grados */
+}
+
+/* -----------------------------------------------
+   MÚLTIPLES PROPIEDADES CON DELAYS
+   transition: prop1 dur1, prop2 dur2 delay2;
+   delay → tiempo de espera antes de que empiece la animación.
+   Esto crea un efecto de "cascada" entre propiedades.
+----------------------------------------------- */
+.tarjeta-multi {
+  background: #2c3e50;
+  color: white;
+  padding: 20px 30px;
+  border-radius: 6px;
+  cursor: pointer;
+  /* cada propiedad anima de forma independiente */
+  transition:
+    background-color 0.3s ease,         /* fondo: 0.3s sin delay */
+    transform       0.3s ease 0.1s,     /* mover: 0.3s, empieza después de 0.1s */
+    box-shadow      0.3s ease 0.2s,     /* sombra: 0.3s, empieza después de 0.2s */
+    letter-spacing  0.3s ease 0.05s;   /* letras: 0.3s, empieza después de 0.05s */
+}
+
+.tarjeta-multi:hover {
+  background: #20b2aa;
+  transform: translateY(-5px); /* sube 5px */
+  box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+  letter-spacing: 1px; /* separa las letras ligeramente */
+}
+
+.tarjeta-multi p { margin: 0; font-size: 0.95rem; }
+
+/* -----------------------------------------------
+   COMPARACIÓN SIN vs CON TRANSITION
+----------------------------------------------- */
+.comparacion {
+  display: flex;
+  gap: 20px;
+}
+
+/* Sin transition: el cambio es INSTANTÁNEO */
+.btn-sin-trans {
+  background: #e74c3c;
+  color: white;
+  /* NO tiene transition → el cambio es abrupto */
+}
+
+.btn-sin-trans:hover {
+  background: #27ae60;
+  transform: scale(1.1);
+}
+
+/* Con transition: el cambio es SUAVE */
+.btn-con-trans {
+  background: #e74c3c;
+  color: white;
+  transition: background-color 0.35s ease, transform 0.35s ease;
+}
+
+.btn-con-trans:hover {
+  background: #27ae60;
+  transform: scale(1.1);
+}

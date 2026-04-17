@@ -1,0 +1,132 @@
+/* =============================================
+   EJERCICIO 1: Flexbox - Dirección y Alineación
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f3ebeb;
+  padding: 20px;
+  color: #222;
+}
+
+h1 {
+  color: #111;
+  text-align: center;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #555;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 12px;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+}
+
+/* -----------------------------------------------
+   CONTENEDOR FLEX
+   display: flex → activa el modo flexbox en este div.
+   Todos los hijos directos se convierten en "flex items".
+----------------------------------------------- */
+.contenedor {
+  display: flex;
+  background: #e8f4f8;
+  border: 2px dashed #6ab4d4;
+  padding: 10px;
+  border-radius: 6px;
+  min-height: 80px;
+}
+
+/* -----------------------------------------------
+   flex-direction: row
+   Los elementos se colocan en fila (de izquierda a derecha).
+   Este es el valor POR DEFECTO, no es necesario escribirlo,
+   pero lo ponemos para que sea visible.
+----------------------------------------------- */
+.fila {
+  flex-direction: row;
+}
+
+/* -----------------------------------------------
+   flex-direction: column
+   Los elementos se apilan en columna (de arriba a abajo).
+   Útil para layouts verticales como sidebars o menús.
+----------------------------------------------- */
+.columna {
+  flex-direction: column;
+}
+
+/* -----------------------------------------------
+   justify-content: space-between
+   Distribuye el espacio ENTRE los elementos.
+   El primero queda al inicio, el último al final.
+   Muy usado para separar logo y menú en navbars.
+----------------------------------------------- */
+.jc-space-between {
+  justify-content: space-between;
+}
+
+/* -----------------------------------------------
+   justify-content: center
+   Centra todos los elementos en el eje principal.
+   Si flex-direction es row → centra horizontalmente.
+   Si flex-direction es column → centra verticalmente.
+----------------------------------------------- */
+.jc-center {
+  justify-content: center;
+}
+
+/* -----------------------------------------------
+   align-items: center
+   Centra los elementos en el eje CRUZADO (perpendicular).
+   Si flex-direction es row → centra verticalmente.
+   Sin esto, los elementos se estiran al 100% de altura.
+----------------------------------------------- */
+.ai-center {
+  align-items: center;
+}
+
+/* -----------------------------------------------
+   CAJAS INDIVIDUALES (flex items)
+   Cada hijo del contenedor flex es un "flex item".
+----------------------------------------------- */
+.caja {
+  background-color: #20b2aa; /* aquamarine oscuro */
+  color: white;
+  font-weight: bold;
+  font-size: 1.2rem;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  margin: 5px;
+}
+
+/* Cajas de distinta altura para demostrar align-items */
+.alta {
+  height: 100px;
+  background-color: #2e8b57;
+}
+
+.baja {
+  height: 40px;
+  background-color: #cd5c5c;
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables CSS - Ejercicio 5: Sistema de Diseño</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- NAVBAR usando solo variables del sistema -->
+  <header class="navbar">
+    <div class="logo">ADSOBarber ✂️</div>
+    <nav>
+      <a href="#" class="nav-link">Inicio</a>
+      <a href="#" class="nav-link">Servicios</a>
+      <a href="#" class="nav-link">Reserva</a>
+    </nav>
+  </header>
+
+  <main class="contenido">
+
+    <h1 class="titulo-principal">Sistema de Diseño<br>con Variables CSS</h1>
+    <p class="subtitulo">Todos los colores, tamaños, radios y sombras vienen de variables definidas en <code>:root</code>.</p>
+
+    <!-- BOTONES del sistema -->
+    <section class="seccion">
+      <h2 class="seccion-titulo">Botones del sistema</h2>
+      <div class="grupo">
+        <button class="btn btn-primary">Primario</button>
+        <button class="btn btn-secondary">Secundario</button>
+        <button class="btn btn-ghost">Ghost</button>
+      </div>
+    </section>
+
+    <!-- TARJETAS del sistema -->
+    <section class="seccion">
+      <h2 class="seccion-titulo">Tarjetas del sistema</h2>
+      <div class="grid-tarjetas">
+        <div class="card">
+          <div class="card-header">✂️</div>
+          <div class="card-body">
+            <h3 class="card-title">Corte Clásico</h3>
+            <p class="card-text">El servicio más solicitado, con acabado perfecto.</p>
+            <button class="btn btn-primary btn-sm">Reservar</button>
+          </div>
+        </div>
+        <div class="card card-featured">
+          <div class="card-header">⭐</div>
+          <div class="card-body">
+            <h3 class="card-title">Combo VIP</h3>
+            <p class="card-text">Todo incluido. El paquete premium definitivo.</p>
+            <button class="btn btn-secondary btn-sm">Reservar</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">🪒</div>
+          <div class="card-body">
+            <h3 class="card-title">Afeitado Premium</h3>
+            <p class="card-text">Experiencia de lujo con navaja y aceites naturales.</p>
+            <button class="btn btn-primary btn-sm">Reservar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALERTA del sistema -->
+    <div class="alert alert-info">
+      💡 <strong>Tip:</strong> Cambia las variables en <code>:root</code> del CSS y mira cómo cambia TODO el diseño a la vez.
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animaciones - Ejercicio 4: Hover Effects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <h1>Efectos Hover con CSS</h1>
+  <p class="intro">Efectos creativos al pasar el mouse — solo CSS, cero JavaScript. ¡Pruébalos!</p>
+
+  <div class="galeria">
+
+    <!-- OVERLAY DESLIZANTE: texto aparece desde abajo -->
+    <div class="tarjeta tarjeta-overlay">
+      <div class="tarjeta-imagen">✂️</div>
+      <div class="overlay">
+        <p>Corte Clásico</p>
+        <a href="#">Ver más</a>
+      </div>
+    </div>
+
+    <!-- FLIP: da vuelta como una carta -->
+    <div class="tarjeta-flip">
+      <div class="flip-interior">
+        <!-- Cara delantera -->
+        <div class="flip-frente">
+          <span class="emoji">🪒</span>
+          <p>Afeitado Premium</p>
+        </div>
+        <!-- Cara trasera (se ve al hacer hover) -->
+        <div class="flip-detras">
+          <p>Afeitado con navaja caliente y toalla fría</p>
+          <a href="#">Reservar →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ESCALA CON BRILLO -->
+    <div class="tarjeta tarjeta-escala">
+      <div class="tarjeta-imagen">🧔</div>
+      <p>Diseño de Barba</p>
+    </div>
+
+    <!-- BORDE ANIMADO (efecto trazar el borde) -->
+    <div class="tarjeta-borde">
+      <span class="emoji">⭐</span>
+      <p>Combo Especial</p>
+      <small>Hover para ver el efecto</small>
+    </div>
+
+  </div>
+
+</body>
+</html>

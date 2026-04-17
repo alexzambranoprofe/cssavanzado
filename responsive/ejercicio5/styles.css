@@ -1,0 +1,267 @@
+/* =============================================
+   EJERCICIO 5: Layout Completo Responsivo
+   ADSO - Clase de CSS Avanzado
+
+   Combina: Flexbox + Grid + Media Queries + rem
+   Estrategia: Mobile-First
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  font-size: 16px;
+  --color-oscuro: #111;
+  --color-acento: aquamarine;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f3ebeb;
+  color: #222;
+}
+
+/* ===================================================
+   NAVBAR — MÓVIL: columna | DESKTOP: fila
+=================================================== */
+.navbar {
+  background: var(--color-oscuro);
+  padding: 15px 20px;
+
+  /* En móvil: logo arriba, links abajo (columna) */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo {
+  color: var(--color-acento);
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;        /* los links se envuelven en móvil */
+  justify-content: center;
+  gap: 12px;
+}
+
+.nav-links a {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--color-acento); }
+
+/* ===================================================
+   HERO
+=================================================== */
+.hero {
+  background: linear-gradient(135deg, #111 0%, #1a2a3a 100%);
+  color: white;
+  text-align: center;
+  padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero h1 {
+  font-size: 1.8rem; /* rem para que se escale con el root */
+  line-height: 1.2;
+  color: white;
+}
+
+.hero p {
+  color: #bbb;
+  font-size: 0.95rem;
+  max-width: 500px;
+  line-height: 1.7;
+}
+
+.btn-hero {
+  background: var(--color-acento);
+  color: #111;
+  text-decoration: none;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: bold;
+  font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-hero:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 18px rgba(32,178,170,0.4);
+}
+
+/* ===================================================
+   SECCIONES GENERALES
+=================================================== */
+.seccion {
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.seccion-titulo {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #111;
+  margin-bottom: 25px;
+  position: relative;
+}
+
+.seccion-titulo::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--color-acento);
+  margin: 8px auto 0;
+  border-radius: 2px;
+}
+
+/* ===================================================
+   SERVICIOS — Grid auto-fill: se adapta sin media query
+=================================================== */
+.servicios-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 15px;
+}
+
+.servicio-item {
+  background: white;
+  border-radius: 10px;
+  padding: 25px 15px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  font-size: 1.8rem;
+  line-height: 1.8;
+  transition: transform 0.2s;
+}
+
+.servicio-item strong { font-size: 0.9rem; display: block; margin-top: 4px; }
+.servicio-item small  { font-size: 0.8rem; color: #20b2aa; font-weight: bold; }
+
+.servicio-item:hover { transform: translateY(-3px); }
+
+/* ===================================================
+   FORMULARIO — MÓVIL: una columna
+=================================================== */
+.formulario {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* En móvil la fila de nombre+teléfono es una columna */
+.form-fila {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-grupo label {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-grupo input,
+.form-grupo select {
+  padding: 10px 14px;
+  border: 2px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+
+.form-grupo input:focus,
+.form-grupo select:focus {
+  outline: none;
+  border-color: aquamarine;
+}
+
+.btn-submit {
+  background: #111;
+  color: aquamarine;
+  border: none;
+  padding: 13px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-submit:hover { background: #333; }
+
+/* ===================================================
+   FOOTER
+=================================================== */
+.footer {
+  background: #111;
+  color: #888;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+}
+
+/* ===================================================
+   @media TABLET — min-width: 600px
+=================================================== */
+@media (min-width: 600px) {
+
+  /* Navbar en fila (logo izquierda, links derecha) */
+  .navbar {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0 30px;
+    height: 60px;
+  }
+
+  /* Hero más grande */
+  .hero { padding: 70px 30px; }
+  .hero h1 { font-size: 2.2rem; }
+
+  /* Formulario: nombre y teléfono en fila */
+  .form-fila {
+    flex-direction: row; /* los dos campos van en la misma fila */
+  }
+
+  .form-fila .form-grupo {
+    flex: 1; /* cada campo ocupa la mitad */
+  }
+}
+
+/* ===================================================
+   @media DESKTOP — min-width: 900px
+=================================================== */
+@media (min-width: 900px) {
+
+  .navbar { padding: 0 50px; }
+
+  .hero { padding: 90px 40px; }
+  .hero h1 { font-size: 2.8rem; }
+  .hero p  { font-size: 1.1rem; }
+
+  .seccion { padding: 55px 0; }
+
+  .formulario { padding: 35px; }
+}

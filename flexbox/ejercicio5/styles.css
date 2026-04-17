@@ -1,0 +1,174 @@
+/* =============================================
+   EJERCICIO 5: Flexbox - Tarjetas de Servicios
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f3ebeb;
+  min-height: 100vh;
+}
+
+/* Cabecera de la sección */
+.cabecera {
+  text-align: center;
+  padding: 40px 20px 30px;
+  color: #111;
+}
+
+.cabecera p {
+  color: #666;
+  margin-top: 8px;
+}
+
+/* -----------------------------------------------
+   GALERÍA DE TARJETAS — Contenedor Flex Principal
+   display: flex → activa flexbox
+   flex-wrap: wrap → si no caben todas en una fila,
+     pasan a la siguiente línea
+   justify-content: center → centra las tarjetas
+   gap: espacio uniforme entre todas las tarjetas
+   padding: espacio interior del contenedor
+----------------------------------------------- */
+.galeria-tarjetas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  padding: 20px 40px 50px;
+  max-width: 1100px;
+  margin: 0 auto; /* centra el contenedor en la página */
+}
+
+/* -----------------------------------------------
+   TARJETA INDIVIDUAL — Flex Item del contenedor padre
+   También es un contenedor flex (flex-direction: column)
+   para organizar su imagen, cuerpo y pie verticalmente.
+
+   flex: 0 0 280px → tamaño fijo de 280px, no crece ni encoge
+   Esto asegura que todas las tarjetas tengan el mismo ancho.
+----------------------------------------------- */
+.tarjeta {
+  flex: 0 0 260px; /* tamaño fijo: no crece, no encoge, siempre 260px */
+
+  /* La tarjeta misma es flex en columna para que el pie
+     quede siempre al fondo (ver tarjeta-cuerpo y tarjeta-pie) */
+  display: flex;
+  flex-direction: column; /* apila imagen y cuerpo verticalmente */
+
+  background: white;
+  border-radius: 12px;
+  overflow: hidden; /* corta la imagen en las esquinas redondeadas */
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Efecto hover: sube la tarjeta y aumenta la sombra */
+.tarjeta:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* -----------------------------------------------
+   IMAGEN DE LA TARJETA (placeholder con emoji)
+----------------------------------------------- */
+.tarjeta-imagen {
+  background: #111;
+  font-size: 3.5rem;
+  text-align: center;
+  padding: 30px;
+  color: white;
+}
+
+/* -----------------------------------------------
+   CUERPO DE LA TARJETA
+   flex: 1 → ocupa TODO el espacio restante después de la imagen.
+   Esto hace que todas las tarjetas tengan el mismo alto
+   aunque su contenido sea de diferente longitud.
+
+   display: flex + flex-direction: column → para que el pie
+   pueda quedar siempre al fondo (margin-top: auto).
+----------------------------------------------- */
+.tarjeta-cuerpo {
+  flex: 1; /* crece para llenar el espacio disponible */
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.tarjeta-titulo {
+  font-size: 1.1rem;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+.tarjeta-descripcion {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.6;
+  flex: 1; /* empuja el pie hacia abajo */
+}
+
+/* -----------------------------------------------
+   PIE DE LA TARJETA
+   display: flex + justify-content: space-between →
+   precio a la izquierda, botón a la derecha.
+   margin-top: auto → se pega al fondo de la tarjeta.
+----------------------------------------------- */
+.tarjeta-pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid #eee;
+}
+
+.precio {
+  font-weight: bold;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+/* BOTÓN de reserva */
+.boton {
+  background: #111;
+  color: aquamarine;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.boton:hover {
+  background: #333;
+}
+
+/* -----------------------------------------------
+   TARJETA DESTACADA — variante especial
+   Sobrescribe algunos estilos de .tarjeta
+----------------------------------------------- */
+.tarjeta-destacada {
+  border: 2px solid aquamarine;
+}
+
+.tarjeta-destacada .tarjeta-imagen {
+  background: #1a6b6b;
+}
+
+.boton-destacado {
+  background: aquamarine;
+  color: #111;
+}
+
+.boton-destacado:hover {
+  background: #7fffed;
+}

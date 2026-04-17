@@ -1,0 +1,190 @@
+/* =============================================
+   EJERCICIO 3: Sistema de Botones con Variables
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+:root {
+  /* Paleta de colores del sistema */
+  --azul: #3498db;
+  --gris: #7f8c8d;
+  --verde: #27ae60;
+  --rojo: #e74c3c;
+  --amarillo: #f39c12;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3ebeb;
+  padding: 30px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #111;
+}
+.intro {
+  text-align: center;
+  color: #555;
+  margin-bottom: 30px;
+}
+.intro code {
+  background: #ddd;
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+section {
+  background: white;
+  border-radius: 8px;
+  padding: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+  font-size: 0.9rem;
+  font-family: monospace;
+  background: #f0f0f0;
+  padding: 6px 10px;
+  border-radius: 4px;
+  margin-bottom: 18px;
+}
+
+.grupo-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+/* -----------------------------------------------
+   COMPONENTE BTN — Base del botón
+   Usa variables internas para sus propiedades visuales.
+   Las variantes solo necesitan cambiar esas variables.
+
+   --btn-fondo → color de fondo del botón
+   --btn-texto → color del texto
+   --btn-radio → radio del borde
+   --btn-padding → padding del botón
+   --btn-fuente → tamaño de fuente
+----------------------------------------------- */
+.btn {
+  /* Variables internas del componente con valores por defecto */
+  --btn-fondo: #111;
+  --btn-texto: white;
+  --btn-radio: 6px;
+  --btn-padding: 10px 22px;
+  --btn-fuente: 0.95rem;
+
+  /* Usando las variables */
+  background-color: var(--btn-fondo);
+  color: var(--btn-texto);
+  border-radius: var(--btn-radio);
+  padding: var(--btn-padding);
+  font-size: var(--btn-fuente);
+
+  border: 2px solid transparent;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    filter 0.2s ease,
+    transform 0.1s ease;
+  font-family: Arial, sans-serif;
+}
+
+.btn:hover {
+  filter: brightness(1.15);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+
+/* -----------------------------------------------
+   VARIANTES DE COLOR
+   Solo sobreescriben --btn-fondo y --btn-texto.
+   El resto del estilo base se mantiene.
+   Esta es la ventaja del sistema de variables.
+----------------------------------------------- */
+.btn-primario {
+  --btn-fondo: var(--azul) !important;
+  --btn-texto: white;
+}
+
+.btn-secundario {
+  --btn-fondo: var(--gris);
+  --btn-texto: white;
+}
+
+.btn-exito {
+  --btn-fondo: var(--verde);
+  --btn-texto: white;
+}
+
+.btn-peligro {
+  --btn-fondo: var(--rojo);
+  --btn-texto: white;
+}
+
+.btn-advertencia {
+  --btn-fondo: var(--amarillo);
+  --btn-texto: white;
+}
+
+/* -----------------------------------------------
+   VARIANTES DE TAMAÑO
+   Solo sobreescriben --btn-padding y --btn-fuente.
+----------------------------------------------- */
+.btn-sm {
+  --btn-padding: 6px 14px;
+  --btn-fuente: 0.8rem;
+}
+
+.btn-lg {
+  --btn-padding: 14px 32px;
+  --btn-fuente: 1.1rem;
+}
+
+/* -----------------------------------------------
+   VARIANTE OUTLINE
+   El fondo es transparente, el borde tiene el color,
+   y el texto tiene el color del borde.
+   Usamos variables de componente para heredar el color.
+----------------------------------------------- */
+.btn-outline-primario {
+  --btn-fondo: transparent;
+  --btn-texto: var(--azul);
+  border-color: var(--azul) !important;
+}
+
+.btn-outline-peligro {
+  --btn-fondo: transparent;
+  --btn-texto: var(--rojo);
+  border-color: var(--rojo) !important;
+}
+
+.btn-outline-exito {
+  --btn-fondo: transparent;
+  --btn-texto: var(--verde);
+  border-color: var(--verde) !important;
+}
+
+/* Hover en outline: rellena el fondo */
+.btn-outline-primario:hover {
+  background: var(--azul);
+  color: white;
+}
+.btn-outline-peligro:hover {
+  background: var(--rojo);
+  color: white;
+}
+.btn-outline-exito:hover {
+  background: var(--verde);
+  color: white;
+}

@@ -1,0 +1,131 @@
+/* =============================================
+   EJERCICIO 5: CSS Grid - Galería Responsiva
+   ADSO - Clase de CSS Avanzado
+   ============================================= */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: #111;
+  color: white;
+  padding: 25px;
+}
+
+h1 { text-align: center; color: aquamarine; margin-bottom: 10px; }
+.intro { text-align: center; color: #aaa; margin-bottom: 25px; }
+.intro code { color: aquamarine; background: #222; padding: 2px 6px; border-radius: 3px; }
+
+/* -----------------------------------------------
+   GALERÍA CON AUTO-FILL Y MINMAX
+   Esta es la propiedad más poderosa de Grid para responsive.
+
+   repeat(auto-fill, minmax(200px, 1fr)) significa:
+   - auto-fill → crea AUTOMÁTICAMENTE todas las columnas
+     que quepan en el ancho del contenedor
+   - minmax(200px, 1fr) → cada columna tiene:
+     · mínimo 200px de ancho (no puede ser más pequeña)
+     · máximo 1fr (aprovecha el espacio sobrante)
+
+   Resultado en diferentes pantallas:
+   - 1200px de ancho → caben ~5 columnas de ~200px
+   - 800px de ancho  → caben ~3 columnas de ~220px
+   - 480px de ancho  → caben ~2 columnas de ~200px
+   - 300px de ancho  → 1 sola columna de 300px
+
+   ¡SIN NINGUNA MEDIA QUERY! El grid lo hace solo.
+----------------------------------------------- */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px; /* espacio entre todas las fotos */
+}
+
+/* -----------------------------------------------
+   FOTOS INDIVIDUALES
+   Simulamos fotos con colores y emojis.
+   En un proyecto real, aquí iría una imagen con <img>.
+   aspect-ratio: mantiene la proporción cuadrada
+   automáticamente sin importar el ancho de la columna.
+----------------------------------------------- */
+.foto {
+  aspect-ratio: 1 / 1; /* relación ancho:alto = 1:1 → siempre cuadrado */
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end; /* la etiqueta va al fondo */
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+/* Efecto hover: escala ligeramente */
+.foto:hover {
+  transform: scale(1.03);
+  filter: brightness(1.1);
+}
+
+/* Etiqueta de texto sobre la foto */
+.etiqueta {
+  background: rgba(0, 0, 0, 0.65);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  width: 100%;
+  text-align: center;
+}
+
+/* Colores de fondo diferentes por foto (simula imagen) */
+.f1 { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.f2 { background: linear-gradient(135deg, #0f3460, #533483); }
+.f3 { background: linear-gradient(135deg, #e94560, #0f3460); }
+.f4 { background: linear-gradient(135deg, #1b4332, #40916c); }
+.f5 { background: linear-gradient(135deg, #7b2d8b, #c84b31); }
+.f6 { background: linear-gradient(135deg, #2c3e50, #4ca1af); }
+.f7 { background: linear-gradient(135deg, #373b44, #4286f4); }
+.f8 { background: linear-gradient(135deg, #cb2d3e, #ef473a); }
+.f9 { background: linear-gradient(135deg, #134e5e, #71b280); }
+
+/* -----------------------------------------------
+   SECCIÓN EXPLICATIVA
+----------------------------------------------- */
+.explicacion {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 25px;
+  margin-top: 30px;
+}
+
+.explicacion h2 {
+  color: aquamarine;
+  margin-bottom: 15px;
+}
+
+.explicacion pre {
+  background: #000;
+  padding: 12px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+
+.explicacion code {
+  color: #f1c40f;
+  font-size: 0.95rem;
+}
+
+.explicacion ul {
+  padding-left: 20px;
+}
+
+.explicacion li {
+  color: #ccc;
+  margin-bottom: 10px;
+  line-height: 1.6;
+}
+
+.explicacion strong { color: aquamarine; }
